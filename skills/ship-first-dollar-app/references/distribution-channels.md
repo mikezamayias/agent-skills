@@ -62,6 +62,8 @@ Prices and policies change, so re-check the linked page before relying on one.
   Copy the structure and angle, such as the hook order and the proof shown, and re-shoot with your own words, footage and claims.
   That legal point is an inference and was not checked against a source.
   A library read is a sample, so write unknown for any library you did not check.
+- TikTok's ads policy ("Misleading and false content", read 2026-11-23) allows significantly edited or AI-generated media only with the AIGC label or a clear disclaimer, caption, watermark or sticker of your own, says undisclosed AI content gets the ad "rejected or restricted", and says to label when uncertain.
+  Label every ad that uses an AI avatar.
 - Treat an ad test as a message test first.
   Write down the angles before spending, such as an arithmetic hook, a proof of the app UI or a pain statement, and the one metric that decides, for example store-click rate or cost per install.
   A winner then goes to the store page by a screenshot caption, the first screenshot or a custom product page that the ad links to (`apple-ads.md` step 8 has the Apple Ads form).
@@ -76,7 +78,10 @@ Prices and policies change, so re-check the linked page before relying on one.
 - Post the creative angles yourself on TikTok, Reels and Shorts before paying creators.
   One founder reports that this converted poorly but showed which content worked.
   Another films 5 to 10 short videos a day, ranks the organic posts by hold rate and skip rate, and runs only the winners as paid ads.
-  That founder's definitions of those two rates were not checked against TikTok or Meta.
+  That founder's definitions of those two rates were checked against Meta's API reference on 2026-11-19, and TikTok was not checked.
+  Meta's Instagram insights reference defines skip rate for Reels as "The percentage of views from people who skipped during the first 3 seconds of the reel", and marks it "estimated and in development".
+  It defines average watch time as "The average amount of time spent playing the reel".
+  It lists no hold rate or retention metric, so "hold rate" stays a creator's term.
 - Hire creators after a format has won.
   The same founder reports early paid creator videos at about $100 for about one download.
 - One founder (October 2026, an app about a month old, no attribution tool shown) posts three videos a day on one Instagram account and says an old two-week-old video resurfaced and brought about 190 downloads in a day.
@@ -88,6 +93,12 @@ Prices and policies change, so re-check the linked page before relying on one.
   The same page also lists reels that have already been posted on Instagram and reels with borders among those it makes less visible, so a re-post of an unchanged video may be shown less (read 2026-11-05, inference).
   One founder (November 2026, one Instagram account, no numbers shown) says re-posting their best video with a new first line gave it 10x the views and calls it their favourite trick.
   That claim is unverified and the page's wording is three years old, so test it once: re-post one winner with a different first line, delete or archive nothing, and compare views and installs by post date before repeating it.
+- Instagram trial reels show a Reel to non-followers first.
+  Followers do not see it in Feed or the Reels tab, and it stays off the profile grid unless you share it to everyone.
+  Metrics appear about 24 hours after sharing, and you can share to everyone by hand or let Instagram do it when the reel performs well in the first 72 hours (Meta newsroom and Instagram for Creators, both 2024-12-10, read 2026-11-25).
+  The Help Center sets a minimum follower count that depends on account type, and one search tool's quote of it says 200 for a professional account and 1,000 for a personal account (the page text was not read, so check it).
+  One founder credits trial reels and says their MRR is about to cross 4x in 90 days, but the post shows no axis values, no channel breakdown and no result for any single reel (single report), so treat trial reels as an untested channel.
+  To test them, change nothing else in the funnel during the window and compare installs by post date.
 - A different founder claims 1.5 million downloads in about three days for under $5,000 (October 2026).
   The claim is unverified, with no store data, spend breakdown or cost per install shown, and it comes from a video that promotes the founder's own paid creator-research tool.
   The account that amplified it also sells a research tool, so read it as one founder's account and never as a benchmark.
@@ -108,6 +119,10 @@ Prices and policies change, so re-check the linked page before relying on one.
   Its pitch of hundreds of automated slideshows runs into the spam rule on the next line, so read that rule before scheduling volume.
 - TikTok allows multiple accounts but classes automation that runs many accounts, and repetitive content, as spam.
   Penalties include account bans and limited reach.
+- One hosted, paid TikTok slideshow tool (pages read 2026-11-27 and 2026-12-02) is promoted by its founders as making and posting slideshows across accounts "on autopilot", and its homepage says it makes them "on autopilot".
+  Its Terms say it "never posts content for you", and its FAQ says a scheduled slideshow lands in TikTok as a draft for a person to add a sound and post.
+  The same Terms list sending slideshows to TikTok among paid features, so read this as a gap between marketing and Terms and not a clean contradiction (single vendor, not tested).
+  Believe a tool's Terms and FAQ over its marketing, and plan a human tap per post.
 - An agent-run set of AI creator personas, one per buyer segment with its own accounts, is promoted in an X article by the maker of the tools it uses (2026-10-23, single report, no follower, view, install or sale result shown).
   Before building one, check each point against the rules in this file.
   1. Several accounts that post agent-made videos daily meet the TikTok spam rule above.
@@ -189,6 +204,12 @@ Apply the TikTok automation and spam warning above to any plan that automates po
   Apple Advertising Policies (`searchads.apple.com/policies/`, last updated February 26, 2025, read 2026-10-23) say in 1.5 "All claims made in ad content must be adequately substantiated" and in 1.6 "Ad content may not be misleading".
   The Meta side is unverified.
   `transparency.meta.com/policies/ad-standards/` loads only a JavaScript shell without the policy text, and the misleading-content subpages we tried returned 404 (read 2026-10-23), so no Meta quote is made here.
+
+## Cross-promotion from an earlier app
+
+- A founder with an earlier app can promote a new app to its users.
+  Decide the placement before launch, and estimate reach from the earlier app's active users, not from its rating count (inference, no measured result).
+  Check Apple's rules on promoting other apps inside an app before adopting it.
 
 ## Creator marketplaces
 
@@ -387,6 +408,7 @@ Read it as a list to test, never as a ranking.
   Never use a fake persona.
 - One founder reports that answering "rate my face" posts with the app's own result converted well but got him banned often, and several replies report bans.
   Use the idea only where the subreddit's rules allow it.
+- For a Reddit app launch, the per-subreddit rules, spam-filter checks, paid-app framing and measurement are in [reddit.md](reddit.md).
 - Discord's platform rules do not mention self-promotion.
   They ban unsolicited bulk messages and multiple unsolicited messages to other users, so repeated cold DMs are restricted.
   Each server sets its own promotion rules, so read them first.
@@ -419,6 +441,9 @@ The repository is X's own publication and the code changes often, so recheck a n
 - A feed keeps the best-scoring post of one conversation, which means replies and branches of one thread, so a thread competes with itself.
   One agency article claims five separate posts lose four of them to this rule, but separate posts are separate conversations, so the cause is the author-diversity decay (inference from the filter code).
 - Treat weights as a reason to design for the actions that carry weight, such as a post worth sending to a friend by DM or by copying the link, and not as a formula that counts likes.
+- X's creators account says "Posts with video get 5x the reach and engagement, and 36% of all impressions now go to video" (<https://x.com/XCreators/status/2123886385828684073>, 2026-11-20, read 2026-11-22).
+  It opens a thread that promotes X's own video tools and gives no baseline, sample or niche split, so the 5x may only reflect which accounts post video.
+  Treat it as a reason to try one short video next to a launch's text post, not as an expected multiple.
 - One agency article advises asking connections with an audience (investors, advisors, customers, beta testers, portfolio founders) to quote the launch before it goes out, ranked by reach into your customer and tiered so that the top 25 get a personal message with an example quote (single report, one agency, October 2026).
   A quote is a new post by another account, and the ranking code gives a quote weight 5, so it can reach that person's followers (weight verified, reach is inference).
   The article's "600 demos" and "1000x leverage" figures for one founder's launch have no evidence behind them.
@@ -449,6 +474,8 @@ Treat it as a hypothesis.
 - A cheaper first rate can be offered with a share only if the post works.
   Write the share, term and attribution into the deal first.
 - Filter outreach to creators whose average views are at least 25,000 per post.
+- If a deal gives a creator a share of the app, settle in writing who holds the developer account and how proceeds are split before release, and take legal advice on the rest.
+  Apple, read 2026-11-21: the Account Holder accepts legal agreements and approves banking changes, an organization must be a legal entity Apple accepts, and the seller name shown is the organization's or, for an individual, their legal name (<https://developer.apple.com/help/account/access/roles/>, <https://developer.apple.com/programs/enroll/>).
 - Judge a creator by repeated high-view videos relative to follower count.
   The example is 8,000 followers with several 500,000-view videos over 300,000 followers with low engagement.
   Hand them proven hooks, competitor examples and screen recordings instead of asking them to invent a strategy.

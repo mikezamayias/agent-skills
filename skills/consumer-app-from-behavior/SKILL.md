@@ -76,6 +76,12 @@ Report the change in views and the accounts won, and drop rows with fewer than a
 One founder ran this over 13,196 posts for about 172 dollars, mostly LLM labeling, in 1.5 to 2 days elapsed time (self-reported, 2026-10-17, dataset unpublished).
 The result shows correlation with views, so verify any finding with your own post before building on it.
 Read only public pages and check the platform's terms and rate limits first.
+TikTok's terms say you may not "use automated scripts to collect information from or otherwise interact with the Services" (terms for users outside the US, EEA, UK, Switzerland and India, read 2026-11-19), and the US terms add a similar ban on scraping.
+YouTube's terms bar access "using any automated means (such as robots, botnets or scrapers)" except with its prior written permission (effective December 15, 2023, read 2026-11-19), so use the YouTube Data API within its terms for per-video view counts.
+Instagram: terms not read, read them before collecting.
+TikTok's Research Tools give data access only to researchers "independent of commercial interests", so a competitor study does not qualify (inference from the eligibility list, read 2026-11-19).
+Collect by hand from public pages, through the platform's official API, or from a vendor the platform licenses, because a scraper's own terms do not make collection allowed under the platform's terms.
+Note in the sheet which route you used.
 For the per-post label list, see `ship-first-dollar-app` [references/tiktok-slideshow-format.md](../ship-first-dollar-app/references/tiktok-slideshow-format.md).
 
 To size a category, read a studio portfolio page the same way, as a worked example.
@@ -167,7 +173,10 @@ For each paywall, record every tier's name, price and billing period, the trial 
 Convert every yearly and lifetime price to a monthly equivalent before comparing apps.
 Capture the top, middle and bottom of a scrolling paywall, and read renewal terms and fine print from the full accessibility tree, including off-screen nodes.
 When the paywall is not obvious, look under settings, subscription, profile and upgrade entries, or trigger a gated feature.
-Note pre-selected expensive tiers, hard-to-find close buttons, a hidden Restore Purchases link and a price that changes between paywall and checkout as dark patterns.
+Record which plan is pre-selected.
+Note it as a dark pattern when the selected card hides its billed amount or renewal terms, or when a default option adds a charge the user must remove, such as a bundle, an add-on or a trial switch that changes the plan.
+A pre-selected plan among the alternatives for one service is common (inference), and the Apple pages read do not name it.
+Note hard-to-find close buttons, a hidden Restore Purchases link and a price that changes between paywall and checkout as dark patterns.
 Apple's license agreement bans bait-and-switch pricing, so do not copy that last pattern into your own app.
 
 For a marketing teardown of a competitor, label each claim with one of four evidence labels.
@@ -216,6 +225,7 @@ Ask a model to produce the spec before any code, using this prompt:
 > I'm building a mobile app that helps {user} achieve {outcome}. Study the attached references and break down their UX patterns, visual hierarchy, onboarding, navigation, and interactions. Redesign those patterns around my product. Define every MVP screen, what happens on each, the full onboarding journey, main navigation, the core user loop, and one mechanism that gives users a reason to return regularly. Remove anything not necessary for the first version. Finally, turn everything into a detailed build prompt.
 
 Read the output, cut what is unnecessary, and add what it missed.
+Before a spec depends on a capability Apple must approve, check the approval-gated entitlements list in the `launch-readiness` skill, for example Family Controls for app blocking.
 Then build from the spec and iterate with concrete directions, for example "move the paywall after the first result", "cut onboarding in half", or "make one action dominant on this screen".
 
 During every iteration, check each screen against these questions:

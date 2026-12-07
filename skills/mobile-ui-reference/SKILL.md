@@ -31,9 +31,15 @@ The source for both rules is one practitioner's thread, not tested here.
 
 Research, not generate. Stop at 8. Critique exists **before** any Dart.
 
+Do not count these as shipped references: AI-generated screens, device-in-hand composites, Dribbble-style concept shots, and any render without a store listing or a recorded flow.
+They are an image of the target feel at most, and they carry no evidence of spacing, tap size, loading behavior or what a screen does when a control is pressed.
+
 **Preferred (paid Mobbin MCP, Pro/Team/Enterprise):** `https://api.mobbin.com/mcp`.
 Tools: `search_screens`, `search_flows`, `search_sections` (web sections).
 Empty tool errors usually mean unpaid, so fall back and don't invent patterns.
+Mobbin allows 60 MCP requests per 60 seconds per user, and after an HTTP 429 an agent waits for the `Retry-After` duration before retrying, never in a loop (Mobbin `mcp.md`, last_updated 2026-10-31, read 2026-11-22).
+The same MCP has write tools (`create_collection`, `save_content`, `add_comment`) that can change the user's saved Mobbin content, so call them only when the user asks.
+A Mobbin result shows that a shipped product used a pattern, not that it improved conversion, and a repeated pattern is a convention, not a best practice (Mobbin `mcp.md`).
 
 Mix:
 
@@ -80,7 +86,7 @@ Before any screen, name one real-world object or place the app _is_, such as a r
 Let that concept set type, palette, illustration style and motion.
 "Clean", "minimal", "modern" and "premium" are not directions.
 Sketch the main screen three ways from the concept, pick one with the human, then build every other screen from the chosen one.
-The method is Tobia Donadon's free "How to Stop Making your Apps Look Like AI Slop" article (October 2026). His paid skill, App Designer Pro, packages it.
+The method is the free article "How to Stop Making your Apps Look Like AI Slop" (October 2026), which its author also packages as a paid skill.
 
 A Live Activity or widget is a small surface where one design choice (what is shown first) changes everything, so do the same three-ways pass before native code.
 One builder reports prompting a model for three variations of an island, each in the compact, minimal and expanded sizes, on a phone mock-up in a local browser page with buttons for each state (started, done, skipped, reset).
@@ -96,7 +102,7 @@ Decide which content moves to a second pane and which stays in the first.
 Pairs reported by one author: a music app puts artwork on one pane and controls on the other, a productivity app puts the workspace beside a tool panel, a finance app puts the balance and primary actions on one pane and "safe to spend" plus upcoming items on the other.
 Name the one thing the inner screen shows that the outer screen cannot, because the same capture is needed for the Duo screenshot deck.
 Then hand layout work to the framework skill, such as `swiftui-pro` and its `references/resizability.md`.
-Source: Tobia Donadon, October 2026, a skill demo with no public code, so treat the pairs as examples and not as tested patterns.
+Source: one designer's skill demo, October 2026, with no public code, so treat the pairs as examples and not as tested patterns.
 Evidence level: demo video and author text only, the skill and its output were not seen.
 
 ## 2. Critique
@@ -115,14 +121,47 @@ Evidence level: demo video and author text only, the skill and its output were n
 Fail-closed iPhone-first checks:
 
 - Type: HIG sizes (~34pt large title, 17pt body, 13pt footnote). Fail: Roboto / Material 3 defaults on iOS
+- Custom typeface: before a font enters `pubspec.yaml`, confirm three things and write them in the design spec.
+  The license allows embedding in an app (the SIL Open Font License does, if its copyright and license notice stay with the font, for example `OFL.txt` in the bundle or the app's licenses screen), the font covers every script the app ships, and the font files are not Apple's SF fonts.
+  Apple's Fonts page says the SF fonts are for mock-ups and not for embedding in an app, so a Flutter app never bundles SF Pro or SF Pro Rounded files.
+  Fail: a font chosen from a specimen that has no Greek letters for a Greek build, or SF files in `assets/fonts`.
+- Variable font in Flutter: bundle the `.ttf` or `.otf`, and set each axis through `TextStyle.fontVariations`, for example `FontVariation('wght', 600)` and a custom axis such as `FontVariation('ROND', 50)`.
+  Flutter's docs describe no automatic optical sizing, so when the font has an `opsz` axis, set `FontVariation.opticalSize` per text style from the point size (inference from the docs, test on a device).
+  Keep each style's axes in the same order, because Flutter interpolates variations fastest when both styles list the same axes in the same order.
 - Shape: superellipse, `cornerSmoothing` ≥ 0.6. Fail: `BorderRadius.circular` everywhere
+- Radius: one radius scale per app, stated by role (for example cards 16, inputs 8, actions as pills), and every `SmoothBorderRadius` value is a step of it.
+  Siblings of one role share one radius, so a grid of tiles never mixes square and rounded corners.
+  Fail: square and rounded tiles in one grid, or a one-off radius such as 14 next to 16.
 - Press: opacity, no Material ink. Fail: splash/ripple
 - Color: one seed → shade ramp. Fail: unrelated accent per screen
+  Also fail: the `flutter create` seed `Colors.deepPurple` left as the theme seed.
 - Touch: 44pt min, 8pt+ gap
+- Value scrubber (this catalog's rule): use a ruler-style control only for a numeric value with a large live preview directly above it, otherwise use the native slider.
+  Give the ruler a semantic value with increase and decrease actions, keep its touch target at 44 pt, and fire a selection haptic at each step.
+- Permission: no system permission alert at first launch unless the app cannot work without it, and a screen before the system alert has exactly one button that opens the alert (Apple HIG Privacy, read 2026-11-22). Fail: alerts stacked at launch, or a pre-alert screen with Skip, Cancel or close.
+  The visible skip and close-button rules for paywalls below do not apply to pre-alert screens.
 - Spacing: every padding, gap and `SizedBox` comes from the app's spacing scale (see the `vgv-ui-package` skill), no literal number in `EdgeInsets`, `SizedBox`, `Gap` or `Padding`. Fail: a one-off value such as 13 or 22 that is not a step of the scale.
+- Icons: icons in one row or tab bar share one icon family and one size token per row, and adjust a single glyph only when a mixed-source icon is visibly off (inference).
+  Fail: one tab icon visibly smaller or higher than its neighbours.
+- Rows: put each row icon in a fixed-width box so every label starts at one left edge, whatever the icon's width.
+  Fail: labels that start at different x positions because the icons differ in width.
 - Safe area: home indicator, notch, keyboard
 - Compact chrome: concentric inner shapes; no empty "forehead"
+- Corner pocket (optional pattern, not a fail): a control in a screen corner can sit in a pocket whose outer radius follows the display corner.
+  When it opens, the same shape can grow into the panel, so no second surface appears next to the trigger.
+  Flutter has no public API for the display corner radius, so use a per-device value and never a private API (App Review Guideline 2.5.1).
+  SwiftUI has `ConcentricRectangle` for this.
+  Keep panel rows at 44 pt or more.
+- Page control: one dot per step in an ordered flow, centered horizontally near the bottom, with the current dot filled, at most about 10 dots and at most two kinds of indicator image (Apple HIG Page controls, read 2026-11-18).
+  Fail: dots left-aligned beside a button, dots between the artwork and the headline, or a pager for steps that are not in order.
+  If the flow also has a progress bar or a step count, keep one of them (inference, not in Apple's guidance).
 - A11y: 4.5:1 light **and** dark, label not icon-only, Reduce Motion via `MediaQuery.disableAnimationsOf(context)`
+- Shadow: one elevation system per app, each level a token, and a resting card uses a faint, wide, soft shadow or none.
+  Fail: a dark, short, offset `BoxShadow` under list cards, or a hand-typed `BoxShadow` that is not one of the app's elevation tokens.
+- Token count: count on each screen from its widget code the distinct radius values, distinct `BoxShadow` values, distinct icon sizes in one row, and label start positions in one list.
+  Every value found is a token, and any literal is a fix, not a judgment call (inference).
+- User-picked colour: when a person chooses a tile or tag colour, derive the label colour from the fill, using whichever of white or black measures higher, and never use a fixed white label.
+  Check every colour the picker offers, because one shipped app's white 12 pt labels measured 1.47:1 on a yellow fill (point sample from a video, 2026-11-19).
 - Motion: Flutter springs for layout; Rive only for a state-machine/character
 - Timed motion (not a spring): under 300 ms with an ease-out curve, never `Curves.easeIn` on an entrance.
   `Curves.easeOut` is the CSS `ease-out` (Cubic 0, 0, 0.58, 1) and `Curves.easeOutQuint` is Cubic(0.23, 1, 0.32, 1), the stronger curve the web guidance uses.
@@ -245,6 +284,11 @@ Render the built screens on the simulator at device resolution, then run a separ
 - Body-text sentences where a concrete number or object would do ("€49 to go", "€49 is three takeaways")
 - A screen that is tidy but could belong to any app
 
+The critic also fails these task blockers and reports them before any visual tell:
+
+- On a restyle, a frequently used control or gesture, such as swipe-back, that was moved, removed or given a new meaning without the user's approval
+- An AI feature, promo or rating prompt in the path of the screen's main task with no way to dismiss it
+
 Before the critic scores a direction, run `break-ui` on its main screen with real-length labels, the largest text size, an empty state, a failed payment or limit-reached state and long or malformed numbers.
 A direction that only looks distinct with demo data fails.
 Format every amount through the locale formatter, never by hand ("€1,2500" is the tell).
@@ -270,6 +314,8 @@ Paste the spec + 2–3 reference links **before** asking a model to write widget
 - <https://mobbin.com/blog/how-to-use-mobbin-mcp>
 - <https://toomanypaywalls.com>
 - <https://docs.flutter.dev/ui/widgets/cupertino>
+- <https://developer.apple.com/fonts/>
+- <https://api.flutter.dev/flutter/painting/TextStyle/fontVariations.html>
 - <https://pub.dev/packages/figma_squircle>
 - <https://developer.apple.com/videos/play/wwdc2023/10194/>
 - <https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui>
@@ -277,8 +323,8 @@ Paste the spec + 2–3 reference links **before** asking a model to write widget
 - <https://developer.apple.com/design/human-interface-guidelines/typography>
 - <https://developer.apple.com/design/human-interface-guidelines/accessibility>
 - <https://api.flutter.dev/flutter/widgets/MediaQuery/disableAnimationsOf.html>
-- <https://x.com/tobiadonadon_/status/2106430529113301163> (Tobia Donadon, "How to Stop Making your Apps Look Like AI Slop", article 2106428717639626752, concept-first method)
-- <https://x.com/tobiadonadon_/status/2112305196001018212> (Tobia Donadon, Duo Designer skill demo and "Get Your App Ready for the iPhone Duo", October 2026, no public code, unverified)
+- <https://x.com/tobiadonadon_/status/2106430529113301163> ("How to Stop Making your Apps Look Like AI Slop", article 2106428717639626752, concept-first method)
+- <https://x.com/tobiadonadon_/status/2112305196001018212> (a paid skill demo and "Get Your App Ready for the iPhone Duo", October 2026, no public code, unverified)
 - <https://x.com/rbayuokt/status/2112217296500654256> (rbayuokt, adaptive status bar spec, October 2026, README and npm read, benchmark self-reported)
 - <https://x.com/breejeanadkat/status/2111411956599149046> (stack named first, brief inputs, human-designed Figma key screens, practitioner thread, unverified)
 - <https://developer.apple.com/design/human-interface-guidelines/live-activities>

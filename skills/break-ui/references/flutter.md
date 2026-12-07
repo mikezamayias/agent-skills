@@ -80,6 +80,8 @@ Confirm visually on a simulator or emulator with the system text size raised.
 - iOS Simulator: `xcrun simctl ui booted content_size accessibility-extra-extra-extra-large`, then back to `large`.
 - Android emulator: `adb shell settings put system font_scale 2.0`, then back to `1.0`.
 
+Run this check on the smallest supported phone in the shipped language with the longest strings, because the widget matrix varies size, scale and direction but not language (inference).
+
 ## Debug toggle (only when asked)
 
 Gate it at the repository or data source, behind a compile-time define and `kDebugMode`, so profile and release builds drop the branch.

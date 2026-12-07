@@ -244,9 +244,15 @@ Learned on 2026-11-02, where an Apple Watch on a deck slide looked soft, with a 
 - When a composition needs a bigger device, render the raw screenshot at a higher scale and frame that, instead of upscaling a framed bitmap.
 - For a Watch, and for any device shown large on a coloured or dark backdrop, place the raw shot 1:1 inside Apple's own product bezel from Apple Design Resources instead of the Koubou frame.
   Koubou pads its frames with white and blends the outermost pixel of the case and band with that white, which shows as a light fringe on dark backgrounds.
+- The bezels are in the Product Bezels section of <https://developer.apple.com/design/resources/>, which links to the App Store Marketing Guidelines and Identity Guidelines (read 2026-11-21).
+  The App Store Marketing Artwork License Agreement printed on the Marketing Guidelines page (<https://developer.apple.com/app-store/marketing/guidelines/>) covers use "only in connection with Your applications that are available for download on the App Store" and "only while You are a member of the Apple Developer Program".
+  That this agreement governs the bezel downloads is an inference, and the page now also lists an iPhone Duo pack.
 - If a Koubou frame has to stay, erode its alpha by 1 px and composite it onto the final background colour, never onto white first.
 - Verify every device placement by cropping it at native size and at 300 to 400 percent against its final background, and look for soft text, a jagged band edge and a light ring.
   A downscaled contact sheet hides all three, so never judge device edges from one.
+- For a frame exported with transparency, read the pixels outside the hardware and check their alpha is 0, for example the alpha of a corner pixel outside the device, because a file with an alpha channel can still carry an opaque background.
+- H.264 MP4 cannot carry alpha, so a transparent recording needs ProRes 4444, HEVC with alpha or VP9 WebM, and the exported file must be read to confirm the alpha.
+  Both checks come from ibelick's device-frames skill text (MIT, read 2026-11-19) and are untested here.
 
 ## Done state
 

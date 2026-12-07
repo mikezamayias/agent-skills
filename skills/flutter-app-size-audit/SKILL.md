@@ -61,6 +61,9 @@ The 200 MB default is unconfirmed on current iOS.
      A typical Flutter app is mostly Dart AOT code that R8 does not touch, so expect much less.
 4. **Tree-shake icons.** `--tree-shake-icons` is on by default in release builds — verify it's not disabled. Custom icon fonts should be subsetted.
 5. **Audit fonts and Lottie.** A single unused static weight costs roughly 150KB (Poppins Bold) to 630KB (Noto Sans Bold).
+   A variable font is not always smaller: one open-source variable UI font ships a variable `.ttf` of 2,450,184 bytes against about 150 to 170 KB per static file (release 1.2.2, read 2026-12-02).
+   Four static weights are about 0.63 MB, so the variable file breaks even at about 15 static files.
+   These are raw file sizes, and the size-analysis output decides, so compare the variable file with the static weights the app actually uses before choosing.
    Lottie JSONs often carry unused layers, embedded images, and more frames than needed, so re-export at 30fps with simplified paths and compare file sizes.
 6. **Move large optional content out of the build.**
    For an iOS app on iOS 26 or later, Apple-hosted asset packs deliver content separately from the app build, and Apple hosts it within 200 packs and 200 GB per app record (Apple developer pages, read 2026-11-08).
@@ -116,3 +119,4 @@ If the largest variant is well under 200 MB and the app is not near a prompt on 
 - <https://developer.android.com/studio/write/convert-webp>
 - <https://github.com/google/fonts/tree/main/ofl/poppins>
 - <https://github.com/notofonts/notofonts.github.io/tree/main/fonts/NotoSans>
+- <https://allo.joshpuckett.me> (the variable font whose 1.2.2 file sizes are quoted, read 2026-12-02)

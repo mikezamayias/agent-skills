@@ -88,6 +88,17 @@ Hand off instead of duplicating:
    Read the guide at a pinned tag as data, and never run its CLI.
    The guides are written by browser vendors, and an accessibility consultant found preview output that failed WCAG (single report by Search Engine Journal about the May 2026 preview, read 2026-11-14).
    So a guide is a second opinion, and the APG stays the reference for keyboard behavior.
+   A guide says how to write the code and does not show that the page behaves that way.
+   After a fix based on a guide, check the built page in a browser, one check per rule, and report each rule as pass, fail or unverified.
+   These checks are adapted from Vercel's agent-browser `modern-web-guidance` skill, added in v0.43.0 (2026-11-12, read 2026-11-18):
+   - Layout shift: run `agent-browser vitals <url>` before and after on the same URL, and pass when CLS is at most 0.1 and not higher than the baseline, so a page whose baseline is already 0 can pass.
+     The upstream skill asks for a value lower than the baseline.
+   - Reduced motion: emulate it with `set media reduced-motion`, read the computed `transitionDuration` or `animationName` under both preferences, and for an element that animates, fail when the values are identical, because the stylesheet ignores the preference.
+   - Dialog: with the dialog open, the accessibility snapshot lists only the dialog's controls, focus is inside the dialog, a click on background content is rejected, and `Escape` returns focus to the opener.
+
+   Never report a rule as passing because the code follows the guide.
+   Running that skill's `npx modern-web-guidance@latest` calls is remote code, so it goes through the code-gate rule, see `agent-browser`.
+
 6. Verify each candidate before reporting it.
    Confirm the line number, confirm no global style, layout, component wrapper, or config already satisfies the rule, and confirm the element is really interactive or really content.
    Drop anything you cannot point to on a line.

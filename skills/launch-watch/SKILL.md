@@ -67,6 +67,7 @@ This skill owns the signal proof, the watch schedule, the triage rules and the r
      Per Measure's docs, masking is on device and automatic for Android views and UIKit, the whole SwiftUI hosting view is masked unless a view is unmasked, and Flutter custom-drawn content needs the tool's mask wrapper.
      The docs also say crash screenshots are not supported on iOS and ANR screenshots do not exist on Android 11 and later, so an empty screenshot there is expected (vendor docs, read 2026-11-05, not tested).
    - Email: if the app sends lifecycle email, trigger the welcome sequence with a test address and check the trigger, delay, links, sender domain and unsubscribe link.
+     Also send one message to an address the team can read that is not on the provider's verified list, because a plan that delivers only to verified addresses passes a test to the team's own address and fails for every real user (Cloudflare Email Sending's Free plan works this way, changelog 2026-11-24).
      Mark the channel N/A when the app has no accounts or email.
    - Feedback: confirm users can reach a feedback channel from inside the app in two taps or fewer, and that a test submission lands where the watch can read it.
      Add App Store and Google Play reviews as a second feedback source.

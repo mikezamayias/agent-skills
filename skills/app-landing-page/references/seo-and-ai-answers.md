@@ -40,6 +40,11 @@ The AI answer counting rules are ours, adapted from the `ai-visibility-audit` sk
   Anthropic says blocking either of those two may reduce the site's visibility, so allow them.
 - The CDN line earlier in this list names four other agents, so check the CDN or bot-protection setting for `ClaudeBot`, `Claude-SearchBot` and `Claude-User` too.
   A site can allow them in `robots.txt` and still block them at the network edge (advice from a vendor study, not tested here).
+- Cloudflare's Search for Agents is a per-site setting that crawls the site and serves retrieved Markdown content with source references and relevance scores, not an AI-written answer, at `/.well-known/search` (announced 2026-11-25, docs read 2026-12-02).
+  The docs call it available in beta on all plans, and the site's DNS must be on Cloudflare.
+  Requests stay subject to the site's AI Crawl Control and firewall rules, so a site that blocks agents gives them nothing here.
+  Usage is billed beyond an included monthly allowance from 2026-12-01, and Workers Free crawls at most 500 pages a day.
+  No source shows it adds citations or leads, so treat it as an agent-readability option and not a visibility tactic.
 - Do not submit a site to Brave Search as a way to appear in Claude.
   An X post (2026-10-24) says a site needs to be indexed in Brave for Claude and gives no source.
   Anthropic's web search tool page and Help Center page name no search provider (read 2026-10-25).
@@ -77,6 +82,8 @@ The AI answer counting rules are ours, adapted from the `ai-visibility-audit` sk
   Google does not guarantee indexing or serving.
 - Answer the page's question in the first two sentences, then give detail.
   This is a writing rule for both readers and quoting engines, not a documented ranking factor.
+  Do not add FAQ structured data (`FAQPage` markup) to get a visible result, because Google says the FAQ rich result no longer appears in Search since 2026-05-07 (Google Search Central changelog, read 2026-11-25).
+  A question as a heading with its answer directly under it is still a sound page structure for readers and quoting engines (inference).
 - One academic study gives evidence for what to add to existing pages, though only for its own test setup.
   The paper "GEO: Generative Engine Optimization" (Aggarwal et al., KDD 2024, arXiv 2311.09735 v3, read 2026-11-10) rewrote source pages with different methods and measured how visible they were in a generative engine's answer.
   Adding statistics, adding quotations from credible sources and citing sources raised visibility by a relative 30 to 40% on its Position-Adjusted Word Count metric and 15 to 30% on its subjective score, and keyword stuffing gave little to no improvement.
@@ -165,6 +172,12 @@ Each run:
    For several pages, `GetPageQueryStats(siteUrl, page)` in the Bing Webmaster API returns query, impressions, clicks and average positions per page and needs an API key made in Bing Webmaster Tools.
    Microsoft's page says its data "will be updated every week", and the pages read give no rate limit, so check the response for throttling before scheduling a daily call (Microsoft Learn, read 2026-11-07, not run).
    Bing's report range is 24 months in several guides and 6 months on Microsoft's older help page, so read the range selector in the property before assuming a trend line.
+   3e. Falling pages: compare each page's clicks for the last 28 days with the previous 28 days and with the same 28 days a year earlier, in the Search Console Performance report's Compare filter, which adds a Difference column.
+   Use Weekly granularity for a 28-day range, because Google's help page suggests it when comparing date ranges and it removes the day-of-the-week effect (answer 17011165, read 2026-12-02).
+   A site with under 13 months of data has no year-earlier period, so seasonality cannot be judged there.
+   A page that fell against both periods is a candidate, and one that fell only against the previous period may be seasonal.
+   Before rewriting a candidate, check whether its impressions or position fell (inference), then whether a fact on it is stale (price, plan, screenshot, OS version), then whether a newer page on the site now takes the same query, and fix or merge first.
+   Use the same minimum click count as the status flags in 3c, so a page with a handful of clicks is never flagged.
 4. AI answers: ask each assistant every question in `ai-prompts.md` at least 3 times, because answers vary run to run.
    The repeat count is our sampling rule, not vendor guidance.
    Count a source or a mention only when it recurs, and report the mention rate, not one answer.
@@ -244,7 +257,14 @@ Each run:
    Google's spam policies (read 2026-11-03) also list "Low-quality directory or bookmark site links" and "Widely distributed links in the footers or templates of various sites" as link spam.
    Google gives no number and no list of acceptable directories, so a bulk submission to dozens of directories for ranking is the risky case, and a listing a real audience uses (a launch site, a comparison site, a community) is chosen for its readers.
    A directory that makes you place its badge on your site for a free link is a reciprocal link, and the "Excessive link exchanges" line applies to it if the purpose is ranking (inference).
+   Before counting a listing's link toward ranking, read the `rel` of the link on one live public profile or listing page, because a listing's name does not say whether its link counts.
+   A sample of public profiles on 2026-11-18 had mixed link attributes, with some `nofollow` and some without.
+   Google's "Qualify your outbound links" page (read 2026-11-18) treats `nofollow` as a hint.
    A source that ranks "exchange relevant editorial links" first and sells an exchange network, as one 2026-10-30 list did, is advertising its product category, so do not rank tactics by that source's order.
+   Lists also recommend "parasite SEO", which is the lists' term, and Google's section is "Site reputation policy" (spam policies, the page shows "Last updated 2026-11-23 UTC", read 2026-12-02).
+   The policy turns on purpose: third-party content published on a host mainly to borrow its established ranking signals is the target, and Google lists advertorial and native advertising as not inconsistent with it when the aim is to reach readers.
+   In results shown to users outside the European Economic Area the host's pages may get a manual action, and in results shown to users inside it they may be ranked apart from the host domain.
+   A `rel="sponsored"` link does not make a placed page safe under this policy (our reading).
 
 Seed plan for a new app site, from a video by Dan Kulkov endorsed by pfernan95dev (2026-10-19, narration only, no results shown, the "working for a month" claim is self-reported and unverified):
 choose 10 to 20 keywords, record a volume figure and its source for each in `seo/keyword-map.csv`, and publish them in a bounded batch over about two weeks.
@@ -338,6 +358,7 @@ Comparison pages ("X alternatives", "app vs X") must say where the competitor is
 - <https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports>
 - <https://support.google.com/webmasters/answer/16984139>
 - <https://support.google.com/webmasters/answer/16908024>
+- <https://support.google.com/webmasters/answer/17011165>
 - <https://ahrefs.com/blog/domain-rating/>
 - <https://developers.google.com/search/docs/essentials/spam-policies>
 - <https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl>
@@ -367,3 +388,6 @@ Comparison pages ("X alternatives", "app vs X") must say where the competitor is
 - <https://x.com/minosdevs/status/2112189288314020303> (six-step loop, author sells a course, unverified)
 - <https://github.com/every-app/seo-party-skills/blob/ce87df4c8d5100625d75d871f65feb739b1f3b54/skills/reverse-engineer-seo/SKILL.md> (teardown method, MIT, vendor skill, read 2026-11-15)
 - <https://x.com/yaohongan2025/status/2121082121703858667> (commentary on copying a template, opinion)
+- <https://blog.cloudflare.com/search-for-agents> (announcement, read 2026-12-02)
+- <https://developers.cloudflare.com/ai-search/how-to/search-for-agents/> (docs, read 2026-12-02)
+- <https://developers.cloudflare.com/ai-search/platform/limits-pricing/> (limits and pricing, read 2026-12-02)

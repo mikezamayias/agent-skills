@@ -57,8 +57,10 @@ grep -rn "requestAuthorization\|requestWhenInUseAuthorization\|requestAlwaysAuth
 
 1. Replace any banned button label with "Continue" or "Next"
 2. The custom screen may explain WHY the permission is needed — that's encouraged
-3. A "Skip" or "Not Now" option should also be available
-4. Do NOT hide or minimize the skip option to pressure users
+3. The screen has only this one button, which opens the system alert, and no Skip, Not Now, close or cancel action unless the screen collects legal consent (HIG Privacy, Pre-alert screens, read 2026-11-22)
+4. The person declines in the system alert itself, so the app stays usable after a refusal and offers an alternative where possible, such as manual address entry (App Review Guideline 5.1.1(iv), read 2026-11-22)
+
+The no-skip point is HIG guidance, and this file's rejection severity rests on the button wording only.
 
 ## Example Rejection
 

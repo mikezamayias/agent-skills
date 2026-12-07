@@ -1,7 +1,7 @@
 ---
 name: ship-first-dollar-app
 description: >-
-  Validates and monetizes solo-built apps: proves paid pain, scopes a one-feature MVP, instruments revenue, ships fast. Use when evaluating an app idea, defining a first-revenue MVP, planning a launch sprint or auditing funnel evidence. Also use when deciding what to build, market, stop or scale after launch.
+  Validates and monetizes solo-built apps: proves paid pain, scopes a one-feature MVP, instruments revenue, ships fast. Use when evaluating an app idea, defining a first-revenue MVP, planning a launch sprint or auditing funnel evidence. Also use when deciding what to build, market, stop or scale after launch, or when planning a Reddit launch post.
 ---
 
 # Ship First-Dollar App
@@ -39,6 +39,12 @@ State missing evidence. Do not invent conversion, retention, pricing, or market 
   A low difficulty score alone is not demand evidence, because it can mean nobody searches for the thing.
   Read the live top 10 for each keyword, and carry only the keywords that have paid apps in the top 10 into the Apple Ads test in `references/apple-ads.md`.
   The "low difficulty plus existing demand" method comes from one unproven post (X, October 2026) that reports no results, so treat it as a screening idea and not as a result.
+- For the same iOS idea, a second screen asks whether a new app can rank for the keyword, which demand and a low difficulty score do not show.
+  Count how many of the live top 10 apps for the keyword have few ratings, in the storefront the user will sell in.
+  A keyword-tool vendor's guide (blog, posted 2026-12-02, read 2026-12-07) sets the bar at 5 or more of the 10 under 1,000 ratings, calls it the author's own test and not Apple's, and gives one unverified example, so use it as a starting filter, record the count with the storefront and date, and never treat it as a result.
+  The iTunes Search API returns each app's rating count (`userRatingCount`, checked 2026-12-07), but its result order is unverified against the store's live order and it can return fewer than 10 results, so confirm the top 10 in the store.
+  Keep the paid-apps check above, because a keyword where only small apps rank can be a keyword nobody pays for.
+  A winnable keyword can stop being winnable once others notice it (inference), so re-run the screen before each paid test.
 
 Pass gate only when problem is painful and payment evidence or strong substitute spend exists.
 
@@ -124,6 +130,11 @@ The article says 5 million views can earn less than 100 thousand views from the 
 - For App Store Connect organic work that costs no media spend, read the In-App Events section of [references/distribution-channels.md](references/distribution-channels.md), and choose new locales from territory data in App Analytics.
 - For a product that already has a paid web workflow, test an MCP-backed ChatGPT plugin as a channel only after reading the plugin section of [references/distribution-channels.md](references/distribution-channels.md), and log listing approval time, plugin-attributed sign-ups and revenue per sign-up like any other channel.
 - On Reddit, help in the community first and follow each subreddit's own self-promotion rule, because moderators set local limits and Reddit's spam rules ban mass-posting repetitive content for exposure or financial gain.
+  Before any Reddit post, run the procedure in [references/reddit.md](references/reddit.md): re-read the live rules, score each subreddit (main feed, megathread, not allowed or unverified) against the account's karma and age and the app's store age, and plan one subreddit at a time.
+  For a paid or hard-paywall app, name the model and the exact free path (sample mode, trial length, eligibility) and never call it free; ask the mods first where a rule says "free to try".
+  The user writes and submits every post and comment, because r/iosapps removes AI-written posts; the agent gives an outline and facts and never posts, votes or sends modmail.
+  Codes go out only as a redemption link anyone can use, never for engagement; for in-app purchases they are offer codes now, since Apple stopped new in-app purchase promo codes on 2026-03-26.
+  Measure each post with its own App Store campaign link (`ct`) and `scripts/reddit_uplift.py` on daily downloads, trials and paid starts.
 - Disclose any creator who is paid by revenue share, commission or cash, inside the video itself.
 
 Do not scale a creator, ad, or channel without attribution and acceptable unit economics.
@@ -181,6 +192,9 @@ Track only metrics that change decisions:
   One article says $10K a month is about $334 a day and about 11 new annual subscriptions a day at $29.99, which counts new annual billings as if each were monthly revenue and ignores Apple's commission (arithmetic checked 2026-11-08).
   MRR from an annual plan is price divided by 12, which is $2.50 per active subscriber at $29.99, so $10K MRR needs about 4,000 active annual subscribers.
   Apple's commission is 15% for a developer under 1 million USD in annual proceeds, and above that 30% in a subscriber's first year and 15% after one year of paid service (Small Business Program page, read 2026-11-08), so plan on net proceeds, as the CPA rule above already does.
+- Name the metric a revenue goal uses, because a subscription dashboard shows several side by side.
+  In RevenueCat the Revenue card is gross revenue for the last 28 days before store fees and taxes and includes one-time purchases, while MRR normalizes active paid subscriptions to one month (RevenueCat dashboard overview, Revenue chart and MRR chart docs, read 2026-11-23).
+  Write the goal as MRR or as proceeds over a named window, and divide an MRR goal by the average MRR per active subscription to get the subscribers it needs.
 
 Do not mistake revenue, downloads, replies, or impressions for profitability.
 
@@ -205,10 +219,16 @@ Make assumptions, missing evidence, owner, deadline, budget cap, and success thr
 - Do not apply casual vibe-coding standards to sensitive paths.
 - Do not buy traffic before attribution works.
 - Do not scale from one anecdote or one creative.
+- Do not adopt a channel claim from a post unless it states spend, the period, the platform, cost per paying user and payer count together.
+  Check that the figures agree, because a cost per payer and a return multiple imply the revenue per payer, and that should be plausible against the price charged.
 - Do not restart creative ideation from zero; reuse measured learning.
 - Do not copy case-study benchmarks as universal targets.
 - Revenue bands from a store-intelligence screenshot are estimates for one month, not MRR, so convert nothing from them into a target.
   A post that rounds bands into a single range, such as "$100K-$700K MRR" over a photo whose bands read $50K-$100K to $500K-$1M, has changed the data (LinkedIn post, 2026-10-29, read 2026-10-30).
+- Before adopting a tool or method from a post, check whether the author sells the tool or is paid to promote it, on their profile, site and other posts.
+  A post can credit a tool for an app's growth while its author makes that tool and says so only elsewhere (one LinkedIn post, 2026-12-03, and a separate blog post that appears to be by the same author, inference).
+  Treat such a post as marketing with an anecdote and not as an independent user result.
+  A screenshot with no country split cannot show where sales came from, so a claim about territories needs a territory breakdown.
 
 ## Apple account risk
 
@@ -232,5 +252,7 @@ The bio-link check comes from a founder's post (2026-10-20), unverified: <https:
 The kill-rule note comes from a founder's post (2026-10-20), unverified, whose author has a commercial interest in TikTok tooling: <https://x.com/devmelv/status/2112632240593158297>.
 
 The funnel tiers, the paid-after-organic order and the Journable figure come from an X article promoting the authors' own app builder, with figures that are unverified and a study of winners only: <https://x.com/chhddavid/status/2112113481495318700>.
+
+The Reddit procedure and subreddit rules come from one founder's LinkedIn post about one r/iosapps launch (about 2026-11-19, self-reported numbers) plus subreddit and Reddit help pages read 2026-11-23, all listed with dates in [references/reddit.md](references/reddit.md).
 
 Read [references/video-notes.md](references/video-notes.md) when provenance, case-study numbers, timestamps, or adaptation choices matter. Keep normal execution on this file's workflow.

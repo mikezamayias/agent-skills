@@ -123,6 +123,7 @@ These strings have no spaces, so text layout has nowhere to wrap them.
 | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | Loading longer than 2 s                                               | Skeleton that does not match the final layout                                                          |
 | API or sync error                                                     | No error state, or a raw exception message on screen                                                   |
+| A request fails while the list is empty                               | The failure is drawn as the empty state ("No orders yet"), so the user sees no error and no Try again  |
 | Offline, then partial sync                                            | Mixed fresh and stale rows, misaligned optional fields                                                 |
 | Every enum value in one list                                          | Badge widths vary across rows                                                                          |
 | No permission                                                         | Disabled actions change row layout                                                                     |

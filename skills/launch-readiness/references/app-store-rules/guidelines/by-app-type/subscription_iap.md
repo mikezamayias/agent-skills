@@ -22,7 +22,7 @@ Guidelines that specifically apply to apps offering auto-renewable subscriptions
 - [ ] **2.3.2** — Description/screenshots clearly indicate which features require additional purchase
 - [ ] **3.1.2(a)** — Not taking away functionality previously paid for when switching to subscription model
 - [ ] **3.1.2(a)** — Free trial clearly identifies duration, what ends, and post-trial charges
-- [ ] **4.10** — Not charging for built-in OS capabilities (Push, camera, iCloud)
+- [ ] **4.10** — Not charging for built-in OS capabilities or Apple services (Push, camera, gyroscope, Apple Music access, iCloud storage, Screen Time APIs)
 - [ ] **3.2.1(x)** — Not forcing users to rate/review app to access features
 
 ## In-App Subscription Screen Must Include

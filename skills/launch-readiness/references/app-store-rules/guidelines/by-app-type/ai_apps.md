@@ -14,6 +14,8 @@ Guidelines specifically applying to apps that use AI services (ChatGPT, Gemini, 
 
 - [ ] **2.1** — Review notes MUST proactively state whether AI is on-device or cloud-based. Apple will ask "Does your app use third-party AI?" — answer it upfront
 - [ ] **2.1** - If on-device AI (the on-device FoundationModels `SystemLanguageModel`, Core ML, MLX): state explicitly that no user data is sent to any server
+- [ ] **2.1** - If the app uses the on-device `SystemLanguageModel`: Apple says "Before you use the model, you need to verify its availability" and that "Model availability depends on whether the device and region supports Apple Intelligence" (Apple page, read 2026-11-19).
+      Check that the code reads `SystemLanguageModel.default.availability` and hides the feature or gives another path when the model is not available, and name the device requirement in the review notes.
 - [ ] **2.1** - If the app uses `PrivateCloudComputeLanguageModel` (iOS 27 and later, Apple page read 2026-10-22): requests run on Apple's Private Cloud Compute servers, so the on-device "no data leaves the device" statement does not apply to those requests.
       Our recommendation, not stated on Apple's page: cover this in the App Privacy answers and the privacy policy, and say in the review notes that requests run on Apple's Private Cloud Compute and that no third-party server is used.
 - [ ] **2.1** — If third-party AI (OpenAI, Google, etc.): list which personal data is sent, and confirm explicit user consent exists in the UI

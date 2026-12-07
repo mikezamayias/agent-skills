@@ -125,7 +125,7 @@ This is a structured index of every guideline section, organized for quick looku
 | 4.7       | Third-Party Software  | HTML5-based apps require explicit consent for data sharing                                                                                                                                                                           |
 | 4.8       | Login Services        | If social login offered, must also offer SIWA-equivalent option                                                                                                                                                                      |
 | 4.9       | Apple Pay             | Disclose recurring payment terms                                                                                                                                                                                                     |
-| 4.10      | Monetizing Built-In   | Can't charge for OS capabilities (Push, camera, iCloud, etc.)                                                                                                                                                                        |
+| 4.10      | Monetizing Built-In   | Can't charge for OS capabilities or Apple services (Push, camera, gyroscope, Apple Music access, iCloud storage, Screen Time APIs)                                                                                                   |
 
 ---
 

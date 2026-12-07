@@ -41,9 +41,17 @@ For each option, fetch the live page and quote the clause or number with its URL
 - Terms: what the data may be used for, whether it may be shown to other users, storage limits, AI use, attribution, and termination.
 - Price: the listed price, what triggers usage charges, the free tier, the renewal price, the minimum commitment, any minimum prepaid top-up, and whether prepaid or included credit expires, resets each cycle or can be refunded.
   For a hosted wrapper over another API, find its markup over the underlying price, and check the README and the founder's posts when the pricing page omits it.
+- A free plan can forbid commercial use or pause an idle project, so read its terms and limits page before counting it as free.
+  Example: Vercel's terms say "You shall only use the Services under a Hobby plan for your personal or non-commercial use", and Supabase's pricing page says "Free projects are paused after 1 week of inactivity" (both read 2026-11-21).
+- A free plan can also limit who the service reaches, not only how much.
+  Example: Cloudflare's changelog of 2026-11-24 added Email Sending to the Workers Free plan, and its get-started page says "On the Workers Free plan, you can send only to verified destination addresses in your account."
+  Sending to any recipient needs Workers Paid, which has a $5 a month minimum and includes 3,000 emails a month, then $0.35 per 1,000 (Cloudflare pricing pages, read 2026-11-26).
+  Read the recipient rules before treating a free plan as a replacement for a paid one.
 - Percentage fees with a free band: find out whether the percentage applies to all of the metered amount once the free limit is crossed or only to the part above it, and what the meter counts (gross revenue before store commission, or only revenue a product helped generate).
   Example: Qonversion's pricing page says that past $7,000 a month it charges 0.8% of tracked revenue "not just the amount above $7K", and Superwall's blog says "Once you cross $10K MAR, we take a 1% fee on total MAR" (both read 2026-11-05).
-  RevenueCat's pricing page says "Then pay 1% of what you track" and "once you hit $2,500 in MTR" without saying which, and its FAQ answer was not readable, so treat the cliff as unverified until the answer is read.
+  RevenueCat's pricing FAQ (read 2026-11-19) says "Once you reach $2.5K MTR, you'll be charged 1%. For $2.5K, we'll charge you $25. No charges apply on months when you don't hit the $2.5K threshold."
+  Since 1% of $2,500 is $25, the 1% applies to all tracked revenue once the limit is reached and not only to the part above it (inference from the FAQ's example).
+  The FAQ defines monthly tracked revenue (MTR) as revenue "(in USD, before the platform cut)".
   Compute the fee at the revenue just below and just above the limit before comparing providers.
 - Vendor benchmarks: convert each percentage back to a count before comparing.
   A lead of one or two items on a sample of 30 is a tie.
@@ -57,8 +65,14 @@ For each option, fetch the live page and quote the clause or number with its URL
   Example: Apple's Private Cloud Compute has no cloud API cost for developers in the App Store Small Business Program who hold the PCC entitlement and stay below 2 million first-time downloads, has daily usage limits, and gives developers 6 months to migrate after losing eligibility (developer.apple.com/private-cloud-compute/, read 2026-10-22).
 - Vendor benchmark footnotes: read the chart's footnote before the headline.
   Check the number of tasks and tries, who ran it, what the cost counts (model tokens only, or also build and hosting), whether the tested system used pre-built artifacts, and whether every comparator reports every metric.
-  Example: Pomerado's launch chart (30 tasks, one try each, vendor-run) compares "Codex calling Pomerado's pre-minted tools", counts only model tokens at list price, and shows no cost for two named comparators, so "10-1000x cheaper" rests on one baseline, $13.63 per task, and one task is 3.3 accuracy points.
+  Example: one browser-automation tool's launch chart (30 tasks, one try each, vendor-run) compares a coding agent calling the vendor's "pre-minted tools", counts only model tokens at list price, and shows no cost for two named comparators, so "10-1000x cheaper" rests on one baseline, $13.63 per task, and one task is 3.3 accuracy points.
   Quote only the ratio the printed figures support, such as 8.4x for $13.63 against $1.62.
+  Also compare the post's list of beaten models with the chart's legend, and ask who built the judge and what its agreement figure rests on.
+  Check that every arm got the same inputs, such as whether one arm's pages include generated images and the others' do not.
+  Example: a design-model launch post (read 2026-12-06) says it beats four named models, and its chart's legend lists a different set that leaves one of them out.
+  The page calls the benchmark internal, says its judge agrees with expert designers 82% of the time with no sample size, and says every page is one-shot with no skills, so it compares a specialist with bare models and not with a model plus a design skill.
+  Its scores print with no run count or interval, so the word "consistently" is not supported.
+  In the public page files 14 of 23 pages from one general model had no image tag against 2 of 23 from the vendor's model, and the vendor's pipeline generates the images (one reader's text-only count, read 2026-12-06, not re-run).
 - Agent product claims such as "98% of tasks finished, 0 unsafe actions": find the methods page and record five things before using the number.
   The model and the date it was measured with, because a result for one model says little about another.
   Whether the world was simulated or real accounts.
@@ -76,7 +90,18 @@ For each option, fetch the live page and quote the clause or number with its URL
   Read the opt-out in the code, not only the README, because the accepted values and variables can be narrower than the docs suggest.
   Example: Modern Web Guidance 1.0.0 sends agent search queries, guide ids and the agent name to `play.googleapis.com` from a detached child process, and turns that off only for `DISABLE_TELEMETRY` set to `1` or `true`, ignoring `DO_NOT_TRACK` (npm tarball read, not run, 2026-11-14).
   Its README also says the CLI is "completely private and local", which is true of the search computation and not of the queries (npm tarball read, not run, 2026-11-14).
+  Example: T3 Code sends product events to its own endpoint with a hashed installation identifier, and `T3CODE_TELEMETRY_ENABLED=false` or `DO_NOT_TRACK=1` turns them and relay tracing off for the server and the desktop app (vendor docs, read 2026-11-25, not run).
+  The desktop app reads the variables from the shell profile on macOS and Linux, so restart it after setting them.
+  The switch does not cover every channel.
+  When "Publish agent activity" is enabled on a host, it sends project and thread titles, model names, status and environment and thread identifiers to the relay.
+  The mobile apps have their own in-app toggles for crash reports and connection traces, so the variables do not cover them.
+  So a private project name can leave the machine through a setting that the variables do not turn off (inference).
   Check that the opt-out variable does not collide with another tool's variable of the same name before setting it globally.
+  Also check for a default hand-off to the vendor's cloud, which is separate from telemetry.
+  A self-hosted tool can retry failed or refused work in the vendor's cloud unless a switch is set, and that sends the requested URL or payload off the machine.
+  Find the switch and its default in the code, and record what keeps every request local.
+  Example: Firecrawl Local retries a failed or refused local fetch in Firecrawl's cloud unless `FIRECRAWL_CLOUD=off`, and an unset variable means the fallback mode (`cloud.rs` at commit `1510bc4`, source read, not run, 2026-11-19).
+  The docs list the values `auto`, `search` and `off`, and the crates.io 0.1.0 crate was not read.
   Compare the claimed setup time with the README.
   Example: a tweet said Minilytics deploys "in 2 minutes", its README says "about 10 minutes", needs a Cloudflare account and Node, covers about 10k pageviews per day on the free plan, and updates by `git pull` and redeploy (read 2026-10-26).
   Also check how old the repository is and who commits to it, because a days-old repo with one contributor account has no update track record (inference).
@@ -91,14 +116,22 @@ For each option, fetch the live page and quote the clause or number with its URL
 - "Open source" claims: read the LICENSE file itself, because the repository badge can be NOASSERTION or a standard name with added terms.
   Record any clause that limits hosting, resale or commercial use.
   Example: `superdesigndev/treg` (read 2026-10-23) is Apache-2.0 plus a ban on offering it as a hosted service to third parties, so it is source-available, not open source.
+  Example: one search engine's README badge says MIT while the source host's detected license is NOASSERTION, and the repository holds four license files.
+  Its README says the community edition is MIT and OpenLDAP, and its enterprise features fall under a commercial license or BSL 1.1 and are "Not allowed in production without a commercial agreement" (README and the host's API, read 2026-12-06).
+  So list which files and features each license covers before calling a project open source for the use you plan.
   Also list what the open source repository does not contain.
-  Example: Pomerado (read 2026-10-26) is MIT with a LICENSE file, but its README says hosting, saved logins, the managed browser fleet for bot protection and automatic repair of broken integrations are in the paid Pomerado Cloud, and building an integration needs an OpenAI API key.
+  Example: the same browser-automation tool (read 2026-10-26) is MIT with a LICENSE file, but its README says hosting, saved logins, the managed browser fleet for bot protection and automatic repair of broken integrations are in its paid cloud, and building an integration needs a model provider's paid API key.
   The launch thread's "self-healing" and stealth claims therefore describe the hosted product and not the repo.
   Versions 0.1.2 and earlier were AGPL-3.0-only, so check which version a claim was made about.
+  For each item in a list of "open-source tools", say whether the repository is the engine or only a client of a paid service, and what the free code does without the paid key (one web-data list included an MIT-licensed connector that needs the vendor's paid API key, README read 2026-12-06).
   Example: GraphHopper (read 2026-11-08) is Apache-2.0, and its server code has route, isochrone, map-matching and nearest-point resources but no matrix or route-optimisation resource, which the README lists under its commercial Directions API.
   Its docs say a per-request custom cost model needs the flexible or hybrid mode (`ch.disable=true`) and a POST request, and its pricing page says the Free plan "is for non-commercial use only" and "cannot use the flexible mode".
   A post that says an agent "sends a JSON cost model per request" therefore describes a self-hosted server or a paid plan, and not the free hosted tier.
   When a claim names one feature, find the mode, tier and request type that feature needs, and check that the option you would actually use has them.
+- Install path: compare the version the README's install command serves with the registry listing and the default branch, because the reviewed code may not be what installs.
+  Example: Firecrawl Local's README says `cargo install firecrawl-local`, crates.io listed only 0.1.0 while `main` was 0.1.1 (read 2026-11-19).
+- Project status: a recent push and an unarchived GitHub flag do not show that a project is maintained, so read the README's opening banner too.
+  Example: Chatterbox's README opens "As of August 2026, Chatterbox is retired research and is no longer maintained", while GitHub shows `archived: false` and a push on 2026-11-04 (read 2026-11-19).
 - Inputs and outputs: what the API accepts, such as text only or images, and in what formats.
 
 When a source cannot be found, say "unverified" and name what would verify it.

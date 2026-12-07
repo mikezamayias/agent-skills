@@ -3,7 +3,7 @@ name: slim-ios-simulator-fleet
 description: >-
   Uses simslim to disable unused daemons inside iOS, tvOS, watchOS and visionOS simulators so more fit on one Mac. Use when booting more than a couple of simulators or when GitHub Actions macOS jobs run out of memory. Also use when an agent needs one simulator per task.
 metadata:
-  docs-verified: "2026-10-25"
+  docs-verified: "2026-11-23"
 ---
 
 # Slim iOS simulator fleet
@@ -77,10 +77,11 @@ Keep features you actually test: `--except search` or `--keep com.apple.apsd` (p
 The category names are `search` (Spotlight), `store` (push via `apsd` and StoreKit via `storekitd`) and `web` (universal links via `swcd`).
 Contacts, Photos and Calendar pickers may misbehave when their categories are slimmed.
 
-On the main branch after v0.12.2 (commit of 2026-10-25, not in a release), `simslim enable <udid> icloud,photos` turns categories or single daemons back on in a running simulator without a reboot, and `simslim disable <udid> icloud` turns them off again.
+`simslim enable <udid> icloud,photos` turns categories or single daemons back on in a running simulator without a reboot, and `simslim disable <udid> icloud` turns them off again.
 Add `--save dev.json` to write the change into the profile file, so that `on`, `watch` and `verify` agree with it.
 `enable` reports a daemon that launchd only loads at the next boot (`notStarted` in `--json`), and `disable` keeps a daemon running that another enabled category still needs (`stillEnabled`).
-The Homebrew formula still builds v0.12.2, so check `simslim --help` for `enable` before relying on it.
+`enable` and `disable` shipped in v0.13.0 (2026-10-26), and the Homebrew formula builds v0.15.0 (read 2026-11-21), so `brew upgrade simslim` gets them.
+Confirm with `simslim --help`.
 
 ## CI preflight
 
@@ -90,6 +91,10 @@ simslim doctor "$UDID" --requires push,storekit,universal-links
 ```
 
 GitHub-hosted macOS runners: `export SIMSLIM_BOOT_TIMEOUT=15m` and `SIMSLIM_SPAWN_TIMEOUT=5m`.
+
+GitHub-hosted runners run at most 5 macOS jobs at once on the Free, Pro and Team plans and 50 on Enterprise, so a larger simulator matrix queues (GitHub Docs, "Actions limits", read 2026-11-23, subject to change).
+Standard hosted runners are free in public repositories, and larger runners are billed there too (GitHub Docs, "GitHub Actions billing", read 2026-11-23).
+GitHub's terms bar using hosted runners for any activity unrelated to the production, testing, deployment or publication of the software project of the repository that runs the workflow ("GitHub Terms for Additional Products and Features", read 2026-11-23).
 
 Run `simslim doctor --list` for the feature names that `--requires` accepts, and add `--json` for a script.
 `doctor` exits non-zero when a required feature is broken, so it works as a CI preflight.
@@ -123,3 +128,4 @@ These commands come from MobAI's simslim skill (October 2026), so run `simslim -
 ## Sources
 
 - <https://github.com/MobAI-App/simslim> (README and commit titles read 2026-10-17, README at main and commit titles read 2026-10-25)
+- <https://github.com/MobAI-App/simslim/releases> (v0.13.0 to v0.15.0 and the Homebrew formula, read 2026-11-21)

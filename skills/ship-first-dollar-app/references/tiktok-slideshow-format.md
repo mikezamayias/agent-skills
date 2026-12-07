@@ -97,6 +97,8 @@ Whether the fields predict anything is not shown.
 Two rules from an X article on AI UGC (2026-10-23, single report, no results shown) are hypotheses to test and not findings.
 When you remix a reference video, keep its hook type, beat order, pacing and length, and change every word, the story, the setting and the person.
 Put the product in one beat and write no claim, discount code or "link in bio".
+A clone that keeps the source's on-screen caption, gesture beats and framing is a copy and not a remix, so change the words before posting.
+One X post selling the clone method (2026-11-22, single report) showed its own clones keeping the caption word for word, and showed no result.
 In a weekly review, rank posts by watch-through and saves instead of views, flag an account after three flat weeks in a row so you rethink the persona or format, and diagnose a flop by testing one change at a time, not five.
 The article also plans at least 15 of each account's 20 topics as unrelated to the product, with 5 product beats.
 

@@ -3,6 +3,9 @@
 Checklists by app type and single-rule files for common App Store rejections.
 Copied from [moasq/ios-dev-agent](https://github.com/moasq/ios-dev-agent/tree/5985b6c8e39f73b301f976a75ed326c7707cd1e8/.agents/skills/app-store-preflight/references) at commit `5985b6c` (26 May 2026, MIT, see `../../LICENSE-ios-dev-agent`).
 
+Local correction, 2026-11-22: `rules/privacy/permission_preprompt_wording.md`, Resolution items 3 and 4, no longer ask for a Skip or Not Now option, and now follow HIG Privacy (Pre-alert screens) and App Review Guideline 5.1.1(iv).
+Keep this change when re-syncing from upstream.
+
 These lists are a snapshot.
 The live App Store Review Guidelines fetched by `phases/store-compliance.md` win whenever the two disagree, and a guideline number here is a pointer to check, not a quote.
 

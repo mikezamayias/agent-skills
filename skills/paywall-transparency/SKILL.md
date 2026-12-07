@@ -46,7 +46,9 @@ who trust you convert at much higher rates.
       A switch that is off means no reminder is scheduled, so the timeline's reminder row is then not true for most users.
       Default it on only if you can deliver it: ask for notification permission before the paywall, and keep a reminder email as the fallback when permission is denied (inference).
       A reminder that is a push also needs the opt-in consent language from the push rule in [Paywall conversion flow](../paywall-conversion-flow/SKILL.md) (Guideline 4.5.4, read 2026-10-25), because a renewal reminder is a service message but a promotion in the same push is not (inference, not an Apple statement).
-- [ ] A win-back or retention offer states the price after the offer ends, the billing period and the renewal date, the same as any trial.
+- [ ] A win-back offer states the price after the offer ends, the billing period and the renewal date.
+      A retention message shown at cancellation names no price, discount or free period in its header or body (Apple's examples are "$9.99", "50% off" and "one month free"), and App Review rejects it if it does.
+      Put the discount or free period in the retention offer that Apple shows to eligible subscribers (App Store Connect Help, read 2026-11-21).
 - [ ] On a one-screen paywall, the trial line under the plan states the length, the charge with its period and the reminder ("7 days, then €29.99 a year. We remind you 2 days before."), and the reminder is actually scheduled.
 - [ ] If the user picks the reminder lead time, ask on a screen before the paywall, and the paywall timeline shows the chosen day.
       Seen in one gym app recording (X post, 2026-10-23), with no notification prompt shown and no effect on conversion or cancellations reported.
@@ -96,6 +98,9 @@ who trust you convert at much higher rates.
   A layout that makes the intro price the largest number and the renewal price small and grey rests only on the "Full renewal price, shown clearly and prominently" requirement, and a reviewer can read it either way (inference).
   One reply in an X thread (single report, 2026-10-24) predicts a flag for this exact layout, and another reports rejections "for way less" (single report).
   Keep the renewal price as legible as the introductory price and track refund rate per plan.
+  A per-day or per-week breakdown computed from a discounted first term describes a price paid once, so compute it for the renewal as well.
+  When the two differ, show the renewal figure in the same size and place as the intro breakdown (inference), while the billed amount stays the most prominent price.
+  One web checkout showed "$1.19 a day" for a $107 first 90-day order and renewed at $130, about $1.44 a day (arithmetic on a video of one web checkout posted 2026-11-25, the live page showed other prices that day, no store rule claimed).
 - A vendor's list of 101 paywall tests (Helium, X article, 2026-08-17) advises showing the yearly plan as a monthly price while writing the full annual price "the same size or larger", and keeping the price "one of the smallest components" on the page (items 60 and 64, unsourced).
   Apple's Auto-renewable Subscriptions page says the billed amount must be the most prominent pricing element and a breakdown price should be subordinate in position and size (read 2026-11-03), so "the same size" and "one of the smallest components" do not follow Apple's text.
   The article's own screenshot of a large "$9.58 / month" above a small "$114.99 per year, billed annually" shows the layout Apple's text discourages, and no outcome is shown for it.

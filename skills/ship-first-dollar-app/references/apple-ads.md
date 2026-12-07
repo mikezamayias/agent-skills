@@ -42,11 +42,20 @@ The playbook is adapted from @frederickjames (post and video, October 2026, who 
 3. Keywords are the competitor's name and its spellings, all exact match.
    Apple's own structure is Brand, Category, Competitor and Discovery, with exact match everywhere except Discovery, which uses broad match and Search Match.
 4. Turn Search Match off in exact-match campaigns, because it is on by default for Manage Bids.
+   Apple's turn-off steps go through each ad group's "Edit ad group settings" and its Search Match toggle, so turn it off in every ad group of an exact-match campaign (Apple, ads.apple.com help 0006, read 2026-12-07).
+   Apple calls it a requirement in the automatic ad group of a Maximize Conversions campaign and gives turn-off steps only for Manage Bids.
+   Apple says it can match the ad automatically to search terms the advertiser did not bid on, using the listing metadata, similar apps in the same genre and other search data.
 5. Add the app's own name as a negative keyword in competitor and category campaigns, so the test does not pay for taps it would get free.
 6. Audience: iPhone only for an iPhone app, customer type New users, no age or gender.
 7. Start the max CPT at Apple's suggested bid, which Apple calls a reference point, and about $25 a day.
 8. Use the default product page first, then a custom product page per campaign whose first screenshot says why this app over the competitor.
    Stay within App Review rules, so never imitate the competitor's page.
+
+One founder reports a $2 a day probe (LinkedIn post, 2026-12-03, single report, no spend, tap or install numbers): Advanced, Search Match off, exact match on 2 keywords, and the US, Canada and Australia in one campaign.
+That setup puts the US and two tier 2 countries in one campaign, against step 2, so its taps cannot be compared by country, and a shared budget can spend unevenly across them (inference).
+At a $1 average CPT, $2 a day buys about 2 taps a day (arithmetic, CPT assumed), so such a probe can show whether a keyword gets impressions and taps and cannot show conversion.
+Apple's campaign help page states no minimum daily budget and defines the daily budget as a monthly average, so a single day can spend more (read 2026-12-07), and whether $2 is accepted is unconfirmed.
+Use the budget in step 7 when the question is whether a keyword converts.
 
 Apple says it does not investigate trademark claims about keywords, so bidding on a competitor's name is allowed on Apple Ads.
 

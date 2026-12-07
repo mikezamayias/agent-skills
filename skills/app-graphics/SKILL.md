@@ -94,6 +94,8 @@ These rules apply to every prompt:
 - **No text in icons.**
   Apple's guidelines allow text only when it is essential, and Google Play prohibits icon text that suggests ranking, deals, or program participation.
 - **No copyrighted shapes**, such as the Apple silhouette, brand logos, or sports team marks.
+- Before starting an app icon or logo from a glyph in an icon library, read that library's licence for logo or brand use, and do not rely on the SPDX field alone.
+  Example: the Remix Icon License v1.0, section 3.3, forbids using the icons, modified or not, as a logo, trademark or brand identifier, including an app icon where the icon itself represents the brand (read 2026-11-19), and GitHub's licence field for it reads NOASSERTION.
 - Ask for a full-bleed square with no rounded corners, because the stores apply their own mask.
 - For the adaptive foreground, the adaptive monochrome layer, and the notification icon, ask for a transparent background.
 - Reuse the same style description across the set so the assets stay coherent.
@@ -138,6 +140,9 @@ Required checks:
 - No device mockup is drawn above 1:1 of its source bitmap, and no device edge shows soft text, a jagged band or a light fringe in a 300 percent crop against its final background.
   The method and the reasons are in "Device frames in compositions" in `app-screenshots`.
 - The palette is coherent across the set, by visual comparison.
+- Preview the icon at real Home Screen, Settings and notification sizes, and check that the silhouette still reads there, because Apple's guidance says details "may be hard to discern at smaller sizes" (Human Interface Guidelines, App icons, read 2026-11-23).
+- The icon and the app name use no other developer's icon, brand or product name, because App Review Guideline 4.1(c) says "You cannot use another developer's icon, brand, or product name in your app's icon or name, without approval from the developer" (read 2026-12-02).
+- After wiring, inspect the built output (the compiled asset catalog in the app bundle, or the launcher resources in the unpacked APK) to confirm that the new assets are the ones selected.
 
 Write `store_assets/GRAPHICS_INDEX.md` listing what shipped and what was skipped.
 Append one line to `store_assets/graphics-runs-log.md`:
@@ -181,6 +186,11 @@ Check what the project already has before generating, because a native project o
   - Put the 1024×1024 PNG with no alpha in the app icon slot, plus the dark and tinted variants when the catalog defines them.
   - With XcodeGen, the catalog path comes from `project.yml` `sources` and `settings` (`ASSETCATALOG_COMPILER_APPICON_NAME`).
     Run `xcodegen generate` after adding catalog files, then build to confirm: `xcodebuild build -project <P>.xcodeproj -scheme <App> -destination 'generic/platform=iOS'`.
+  - An in-app icon picker uses alternate app icons, each an Icon Composer file or an asset catalog icon set, listed by name in the `ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES` build setting.
+    Xcode writes the `CFBundleAlternateIcons` keys from that setting, so never edit them in `Info.plist` by hand.
+    Show the picker only when `UIApplication.shared.supportsAlternateIcons` is true, then call `setAlternateIconName(_:completionHandler:)` with the icon name, or `nil` for the primary icon.
+    The completion handler can run off the main queue, and the system shows an alert after each switch (Apple documentation, read 2026-11-18), so expect an extra tap in scripted runs.
+    Keep alternate icons recognisable next to the store icon, because Guideline 2.3.8 covers them.
   - A Mac app distributed outside the App Store still needs the Mac icon for the app bundle, the DMG or zip, the cask page and the website.
     Make a `.icns` with `iconutil -c icns <name>.iconset` if the target does not use a catalog.
 - Native Android (Kotlin, Compose):
@@ -265,6 +275,9 @@ Specs come from Apple's "Creative assets specifications" page:
   Its Overview page still lists only icons, screenshots and previews, so check both pages before promising a client this test.
 - A test runs up to 90 days or until you stop it, cannot be edited after it starts, and new treatment metadata needs App Review.
   Plan the duration from Apple's estimate, and cover at least one full week of traffic because weekday and weekend traffic differ (a reply's suggestion, not Apple's rule).
+- Apple's product page optimization pages (read 2026-11-19) say "You can create one test at a time" and do not say whether that is per app or per platform, so check in App Store Connect before planning two.
+  The optional duration estimate is for reaching "at least 90% confidence", and applying a treatment while a test runs ends the test.
+  The overview page also says releasing a new app version that contains the assets under test may change the results.
 - Treatments are served on iOS 15 and later, but creative assets only render on iOS 27 and later.
   Apple does not say whether the audience is filtered to iOS 27, so a header-only test may include people who never see the header.
   Treat that as a dilution risk and record the share of iOS 27 traffic in App Analytics before reading a lift.

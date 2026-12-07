@@ -143,6 +143,12 @@ Constraints:
 - Single .html file. Inline all CSS and JS. No external dependencies except Google Fonts (one family max) and an optional inline SVG icon set.
 - Mobile-first responsive (works at 375×667).
 - One primary CTA on the page; secondary CTAs allowed but visually subordinate.
+- If the primary CTA is an App Store link, consider Apple's Smart App Banner, one `<meta name="apple-itunes-app" content="app-id=<App Store ID>">` tag in the `head`.
+  Apple says it does not display inside a frame or in the iOS simulator, so check it on a real iPhone in Safari (Apple, "Promoting Apps with Smart App Banners", read 2026-11-25).
+  It is an iOS Safari feature (inference), so keep the visible Download button.
+  The tag takes an optional `app-argument=<URL>`.
+  Apple says that after the download, tapping Open in the banner opens the app with the website content preserved.
+  One post says the `app-argument` value also arrives on the first open after an install, only through that Open tap (single report, not tested), and a deferred deep link vendor says the banner does not support deferred deep linking (vendor statement, read 2026-11-25), so treat the first-install path as unverified until it is tried on a real iPhone.
 - If the page receives TikTok or Instagram bio traffic, the primary CTA must still work inside their in-app browser. Add a full-screen overlay with an arrow to the ••• menu and "Tap ••• → Open in browser", and keep a visible Download button. One founder's claim (2026-10-20), untested, see the link-in-bio notes in `ship-first-dollar-app` references/distribution-channels.md.
 - A page that gets social link traffic can be mostly phone.
   One developer-tool founder reports 82 percent mobile, 17 percent desktop and 1 percent tablet visitors after an X link post, and attributes a rise in bounce rate to it (single report, the attribution is theirs and untested).

@@ -102,6 +102,14 @@ Keep the width only there so CI and editors agree.
 - Make the failure output state the rule and the fix, for example "presentation/ must not import data/, go through the repository interface in domain/".
   The agent reads CI output in the same loop as its test results, so the message is the one instruction it is sure to see.
   The author of one post calls this their most effective prompt, which is one author's opinion with no measurement.
+  A related measurement exists for lint diagnostics against rules text alone (shadcn/lint docs, MIT, read 2026-12-02).
+  In one control run per model over eight tasks, correction cost with diagnostics was about 31% lower for Sonnet 5, 47% lower for Haiku 4.5 and 10% lower for Opus 5 (my arithmetic on its cost table).
+  With rules text alone one of eight Haiku tasks still failed, and with diagnostics all eight passed.
+  It covers one model family, a judge from the same family and Tailwind web components, so its use for Flutter is inference.
+- A clean lint run shows the agent obeyed the rules, not that the result is right.
+  The same docs say "New tokens and variants still need human review. A passing lint result does not approve the design", and their red-team table lists minting a new theme token as an escape.
+  After an agent fixes a violation, read what it added, such as a new `ThemeExtension` field, a color constant or an `// ignore:` comment, because each passes a rule without fixing the design (inference).
+  Using that linter itself is remote code under the code-gate rule, as with the other third-party checkers above.
 
 ## Sources
 

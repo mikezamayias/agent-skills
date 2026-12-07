@@ -82,6 +82,9 @@ Put meaning and register changes to a human native speaker or the decision-maker
 
 - **Monospaced fonts and joined scripts:** a monospaced system font usually has no Arabic letters, so its fallback draws each letter in a fixed cell and words fall apart, and letter spacing pulls joined letters apart in any font.
   Switch monospaced and tracked styles to the proportional system font, without tracking, when the shown language is written in Arabic script.
+- **Font script coverage:** check a font's script coverage in its character map before adopting it, and count the letters of each shipped script.
+  A language count says nothing about a script: one font listing 78 languages has one Greek letter.
+  For Greek, count the letters from U+0386 to U+03CE.
 - **Numbers built by string interpolation:** `"\(value)"` or `"$count"` prints Western digits next to locale-formatted numbers.
   Format every user-visible number with the locale, including axis labels and counts.
 - **Digits typed into translations:** "7 days" translated with a literal 7 keeps Western digits where the locale uses its own.

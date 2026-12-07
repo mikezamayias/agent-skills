@@ -26,6 +26,8 @@ Most indies lose conversion by following the wrong order.
    Make the cancel path easy to keep ratings intact.
    Google Play already verifies a valid payment method before a store free trial starts, so a cardless trial only exists outside store billing.
    One planner does exactly that: closing its paywall offers 3 free days granted by its own server, with no payment details (walked 2026-10-30, see the Onboarding flow reference below).
+   The same planner's builder reports moving trials to card-required during a rebuild that also changed onboarding, screenshots, icons and the mascot, with no split test, and shows iOS monthly recurring revenue rising from about $785 to about $1,110 over about 3 weeks (video teaser, 2026-11-17, self-reported and confounded, so the card requirement is not isolated).
+   The cardless close offer was seen on 2026-10-30, so it may no longer be live or may be a separate path from the store trial.
    One indie replaced a hard paywall with a 3-day store trial by a free period without a card, called it "freemium", and reports that trials and monthly recurring revenue "dropped hard" while downloads stayed "more or less the same" (X post, 2026-11-13, single report, one unnamed app, an undated before-and-after).
    Call such a setup a cardless trial, not freemium, because RevenueCat's freemium benchmark groups apps by how users primarily access them (inference from the report's definition).
    To test a cardless period against a store trial, run both at the same time on split traffic and compare paid conversion per download, not trial starts.
@@ -188,7 +190,7 @@ Do not add RevenueCat to a native app that has no third-party dependencies unles
   In SwiftUI it is `.customPaywallVariables(["goal_phrase": .string(phrase)])`.
   When no value is passed, the editor default is shown, so a skipped goal falls back to the generic headline by itself (RevenueCat docs, read 2026-11-07).
   The pages read give no minimum SDK version for iOS, so check the changelog before relying on it.
-  RevenueCat Experiments can test paywall copy and is limited to Pro and Enterprise plans, and the pages read do not say how to split by a runtime variable, so the simplest control is two offerings, one with the variable and one without (inference, not tested).
+  RevenueCat Experiments can test paywall copy and is on the Pro and Enterprise plans, and the pricing page (read 2026-11-19) shows Pro at no charge below $2,500 in monthly tracked revenue (see `vendor-decision` for the fee), and the pages read do not say how to split by a runtime variable, so the simplest control is two offerings, one with the variable and one without (inference, not tested).
 - Paragraphs on the paywall. Keep each plan to a price, a period and one concrete line.
 - Abstract value claims. Anchor the price to something real instead ("€49 is three takeaways").
 - Fake countdowns or a price that only appears after tapping.
@@ -231,6 +233,7 @@ A high-performing onboarding structure to pair with the order above:
    The paywall headline is one use (see the goal-driven headline test in the anti-patterns above), and the stored answer must tolerate multi-select and a skipped step.
 3. Personalized result, recommendations or community previews based on the answers.
 4. Optional account creation, one-tap social or pre-filled, with a visible Skip.
+   A social or third-party login here also needs the equivalent login option in Apple's Guideline 4.8, which the Login Services check in `launch-readiness` covers.
 5. Soft premium upgrade with clear benefits and trial (this is the "after value" slot from the order above).
 6. Celebration / "creating your space" animation → main app.
 
@@ -238,6 +241,10 @@ Apple's Human Interface Guidelines on onboarding (read 2026-10-23, last changed 
 They say to design a flow that is "fast, fun, and optional", to "Teach through interactivity", and to "Postpone nonessential setup flows or customization steps" with reasonable defaults.
 They say to put a permission request inside onboarding only when the app needs that access before it can function, and otherwise to ask when the person first uses the feature that needs it.
 They say to let people experience the app before asking for a rating or a purchase.
+They also say that if people skip a tutorial on first launch, "don't present it again on subsequent launches, but make sure it's easy for people to find" later, for example in a help, account or settings area (Apple HIG "Onboarding", read 2026-11-19).
+So decide in code what counts as seen.
+"An interrupted first run plays again" is one open-source SwiftUI intro package's design choice and not Apple's rule (its README, read 2026-11-19, not run).
+Test skip mid-intro and force quit.
 A concept mock or a design showcase is design evidence and not conversion evidence, so check a flow against shipped apps and measured results before copying it.
 
 A result gated behind the paywall must come from the user's real input.
@@ -283,7 +290,7 @@ After the plan decision, the same walk showed:
 - Signing in to an existing account dropped the tasks typed during onboarding, while a new account kept them.
   If your onboarding builds something before the account step, decide on purpose what happens to it when the user signs in to an older account.
 
-To check a reference flow rather than its screenshots, walk it on a device and record per screen the exact copy, which answer reappears later, where the account and the paywall sit, which plan is preselected, what the trial line says, and what every exit does, including the close button and the links under the plans.
+To check a reference flow rather than its screenshots, walk it on a device and record per screen the exact copy, how many choices the screen asks for, which answer reappears later, where the account and the paywall sit, which plan is preselected, what the trial line says, and what every exit does, including the close button and the links under the plans.
 A gallery shows screens, not what closing the paywall does.
 Use a fresh account, because signing in to one that already pays or has a trial skips the paywall, and say when the device's store account cannot get the trial.
 
@@ -291,6 +298,10 @@ Execution details that matter: always a visible Skip or back, pre-select popular
 
 One founder's numbers, from a single account (October 2026, a screenshot of $12,698 in 28-day revenue, unverified): 12-13 onboarding screens, a 90% completion target, and under 80% treated as a sign something is wrong.
 He does not say how completion is defined, and this is not a benchmark.
+
+One app maker reports that rewording an input screen's heading to ask for "one thing" and adding a subline raised the share who fill it in from 10% to 90% (X post and video, December 2026, self-reported, one test, no sample size, dates, platform or denominator).
+The change added a subline as well as new words, so the lift cannot be put down to the wording, and the metric is screen fill and not completion or revenue.
+Treat it as a prompt to test asking for one thing, and count screens reached and screens submitted so the denominator is explicit.
 
 Treat the first onboarding as hypothesis one and chart the funnel by cohort: onboarding start, abandonment screen, paywall reached, trial started, paid.
 A promotional X article (October 2026, by the makers of an app builder) quotes Cal AI as having run 123 A/B experiments, 160 paywall designs, 424 variants and 61 onboarding paywall experiments, with monthly revenue up more than 3x and trial-to-paid up 31%.
@@ -307,6 +318,12 @@ These are unverified secondhand figures, which the article itself marks "reporte
   Report a paid introductory offer start as revenue, not as a trial conversion.
   In RevenueCat webhooks they are `INITIAL_PURCHASE` with `period_type` `TRIAL`, `RENEWAL` with `is_trial_conversion` true, and `INITIAL_PURCHASE` with `period_type` `INTRO` (event types page, read 2026-10-20).
   Dashboard labels such as "Trial Convert" and "Intro Offer Start" came from an unnamed tool in a source screenshot and are not RevenueCat event names, so map them to the documented fields before counting.
+- Name the denominator before comparing two conversion figures, because tools use different ones.
+  Superwall's overview defines "Paywall rate" as "the percentage of new users who saw a paywall" and "Initial conv. rate" as "the percentage of new users who converted on a paywall" (Superwall docs, read 2026-12-05).
+  The Superwall pages read do not say whether a trial start counts as a conversion, so confirm that before calling a figure paid.
+  RevenueCat's "Initial Conversion" counts a customer's first trial, paid subscription or one-time purchase, and only "Conversion to Paying" counts paid purchases only (RevenueCat Charts docs, read 2026-12-05).
+- To turn a new-user rate into a viewer rate, divide the initial conversion rate by the paywall rate, assuming both use the same new-user base.
+  The result is a viewer rate, and it is a paid rate only if trial starts are excluded.
 - Read active trials and new trial starts next to revenue.
   Revenue on a given day mostly comes from trials started a trial-length earlier, so a rising revenue day with falling active trials predicts a weaker next week (inference from subscription arithmetic).
   One founder's Day 12 and Day 13 posts (October 2026, single report, screenshots not verified) show the lag: Day 13's whole $199.96 was four yearly trial conversions while active trials fell to 26.
@@ -321,6 +338,9 @@ These are unverified secondhand figures, which the article itself marks "reporte
 - When a founder reports a one-day jump, attribute it from that day's transaction list.
   Read each row's product, price and type (new subscription, trial start, trial conversion, cancelled trial), and add the rows to the day total before crediting a feature.
   A 28-day tile also moves when old days roll out of the window (unverified inference from the tile label, not checked against RevenueCat docs).
+- Read a before and after lift as a hint and not as a result.
+  One founder reported a 50% higher trial conversion rate after adding a theme picker after the paywall, read over 2 to 3 weeks with no control, and a larger lift among users who changed the default theme, which is a self-selected group (X post and replies, December 2026, single report).
+  Before copying such a change, name the metric (trial start or trial to paid), the baseline count and the control, and ship the change behind a flag so some users never see it and both groups run in the same weeks.
 - Report a 95% interval with each rate. For example, 23 buyers out of 104 viewers is 22% with a range of about 15-31%.
 - Fix the number of paywall viewers per arm before a test starts, and do not stop on a good-looking day, because stopping early produces false wins.
   At a two-sided 5% significance level and 80% power, a 5% baseline needs about 31,000 viewers per arm to detect a 10% relative lift, about 8,200 for 20% and about 1,500 for 50%.
@@ -352,9 +372,24 @@ These are unverified secondhand figures, which the article itself marks "reporte
   An experiment can have up to 4 variants, and the docs' own example tests $7.99, $9.99 and $12.99 per month and a 7 day trial at $9.99.
   Their hypothesis template targets "Realized LTV per customer", and the results page says fewer conversions "may produce more Realized LTV per paying customer", so read that figure and the share of customers who saw a paywall, not conversion alone.
   Results keep updating for 400 days after you stop, so a yearly plan's first renewals can still arrive after the test ends.
-  The results page reports a Chance to Win and credible intervals per variant, so do not stop on a lead without reading them (the docs do not give a minimum sample).
+  The results page reports a Chance to Win and credible intervals per variant, so do not stop on a lead without reading them.
+  Before a start, the configuring page shows the "Customers required per variant" and an "Estimated experiment duration".
+  They come from a baseline conversion rate (the last 28 days), a Minimum Detectable Effect and a Chance to win that you can change (RevenueCat docs, read 2026-11-19).
+  They appear only when the primary metric is initial conversion rate, trial conversion rate or conversion to paying, so with Realized LTV as the primary metric the page shows only matching customer counts.
+  If the duration is longer than you will wait, raise the Minimum Detectable Effect and test a bolder change instead of running a small one.
   New products for a variant can be added later without a new app version, and the App Store shows up to 10 sold in-app purchases on the product page, so customers may see another variant's price there (the docs say there is no way to avoid this).
   One X article (2026-07-14) says raising the weekly price "often" increases yearly conversions through the anchor effect and gives no data, so test it as a hypothesis, one price change per variant.
+- More than one offering experiment can run at once, and the docs give no limit.
+  Each customer is enrolled in only one, in enrollment priority order from the top of the Experiments page, and Order experiments changes that order (RevenueCat docs, read 2026-11-19).
+  A new experiment starts at the bottom, so one above it can take part of the same audience first and the new one can finish later than its estimate.
+  Keep one variable per experiment, never a price and a trial length together.
+  A stopped experiment cannot be restarted, so duplicate it for a follow-up.
+  To enroll existing customers and not only new ones, the SDK must be at least Flutter `purchases_flutter` 9.15.0, iOS 5.66.0 or Android 9.26.1.
+  A custom paywall must call `trackCustomPaywallImpression`, or enrolled customers look as if they never saw a paywall.
+- Which package is selected when the paywall opens is a test variable.
+  RevenueCat's Package component has a setting for selecting a package by default, with separate Default and Selected styles (RevenueCat docs, read 2026-11-25).
+  Apple's Auto-renewable Subscriptions page and guideline 3.1.2 say nothing about which plan is selected by default (read 2026-11-25, absence only, so it does not prove the layout is allowed).
+  Read a default-selection test on paid conversion per paywall viewer and refund rate.
 - Price tests are the item that list stresses most.
   Test the price and the annual discount rate separately from the plan layout, and test the main storefronts, because the list says Apple's default regional prices leave value on the table (unsourced).
   Per-territory prices are set with `asc-ppp-pricing`.

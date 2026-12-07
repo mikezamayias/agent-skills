@@ -48,9 +48,10 @@ Apple groups the four as Acquire, Retain and Re-acquire.
 - Apple's Retention Messaging API changes that for the cancel screen.
   It is a server-to-server service, and it shows the retention message you chose after the subscriber taps Cancel Subscription, on a Confirm Cancellation page where the subscriber can still cancel, keep the subscription or redeem an offer (Apple Retention Messaging API page, read 2026-10-25).
   There are four message types: text with bullet points, text with an image, a switch-plan message with a suggested subscription, and a promotional-offer message that carries a promotional offer.
-  A message that carries an offer needs the real-time flow, where Apple calls your server when a subscriber views a subscription details page that has a Cancel button.
-  Configure a default message for every product in each locale, because the system shows no retention message for a product in a locale that has no default, and it uses the default if your real-time call fails.
-  Apple labels the API a pre-release and asks developers to express interest, so check access before planning on it.
+  Since 2026-11-04 you can configure messages and retention offers in App Store Connect with no server (app, Monetization, Subscriptions, Retention Messaging), and API access is still by request (Apple Developer News, 2026-11-04, and App Store Connect Help, read 2026-11-21).
+  Start with App Store Connect, and use the real-time flow, where Apple calls your server when a subscriber views a subscription details page that has a Cancel button, only when one message per subscription is not enough.
+  Apple uses the real-time response first, then the message set in App Store Connect, then the default message, and a default falls back to the next most relevant configured locale (Retention Messaging API changelog 1.6, read 2026-11-21).
+  The real-time call must answer within 700 ms in production, or the request fails (Apple, Responding to real-time retention messaging requests, read 2026-11-21).
   Messages show only on iOS 15.1 or later, iPadOS 15.1 or later, visionOS 1 or later and macOS 14 or later.
 - One founder says the API cuts churn by 20 percent (X article, 2026-10-25, no source named, unverified).
   Apple gives no figure, so plan on none and measure retained subscribers against a holdout.
@@ -73,6 +74,10 @@ Apple groups the four as Acquire, Retain and Re-acquire.
 
 - <https://developer.apple.com/help/app-store-connect/manage-subscriptions/set-up-introductory-offers-for-auto-renewable-subscriptions>
 - <https://developer.apple.com/help/app-store-connect/manage-subscriptions/set-up-win-back-offers>
+- <https://developer.apple.com/news/> (Retention messages for subscriptions, 2026-11-04, read 2026-11-21)
+- <https://developer.apple.com/help/app-store-connect/manage-subscriptions/configure-retention-messages> (read 2026-11-21)
+- <https://developer.apple.com/documentation/retentionmessaging/retention-messaging-changelog> (read 2026-11-21)
+- <https://developer.apple.com/documentation/retentionmessaging/responding-to-realtime-retention-messaging-requests> (read 2026-11-21)
 - <https://developer.apple.com/documentation/storekit/supporting-win-back-offers-in-your-app>
 - <https://developer.apple.com/documentation/storekit/implementing-promotional-offers-in-your-app>
 - <https://developer.apple.com/app-store/subscriptions/>

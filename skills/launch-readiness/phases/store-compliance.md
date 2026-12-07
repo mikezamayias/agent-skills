@@ -55,9 +55,21 @@ The live guidelines fetched above win when the two disagree.
 
 - Every permission key in `ios/Runner/Info.plist` must have a user-facing description
 - Required keys to check: `NSCameraUsageDescription`, `NSPhotoLibraryUsageDescription`, `NSLocationWhenInUseUsageDescription`, `NSHealthShareUsageDescription`, `NSMotionUsageDescription`, etc.
+- Keys for newer or less common frameworks, from Apple's property list pages (read 2026-11-19):
+  - `NSAlarmKitUsageDescription` for AlarmKit, iOS 26 and later.
+    Apple says that if the key "is missing or its value is an empty string, your app can't schedule alarms with AlarmKit", so a missing key fails silently.
+  - `NFCReaderUsageDescription` for Core NFC.
+    Apple says "You're required to provide this key if your app uses APIs that access the NFC hardware".
+  - `NSNearbyInteractionUsageDescription` for Nearby Interaction.
+    The system shows its value in the first prompt before a session starts.
+  - `NSLocalNetworkUsageDescription` for any use of the local network.
+    Apple says "Any app that uses the local network, directly or indirectly, should include this description", which includes Bonjour and direct connections to local hosts.
+  - `NSSpeechRecognitionUsageDescription` for the Speech framework.
+    Apple says that without it "your app crashes when it calls requestAuthorization(\_:)".
 - **Critical if**: Permission key exists without description string
 - **Critical if**: Description is generic ("This app needs access") instead of explaining specific use
-- **Method**: Read Info.plist, check all NS\*UsageDescription keys
+- **Method**: Read Info.plist, check all `NS*UsageDescription` keys and `NFCReaderUsageDescription`
+- **Method** addition for native Apple projects: grep the Swift sources for `import AlarmKit`, `import CoreNFC`, `import NearbyInteraction`, `import Speech`, `NWBrowser` and `NWListener`, and confirm each hit has its key in `Info.plist` or `project.yml` `info.properties`.
 
 ##### 1b. Privacy Policy
 
@@ -118,6 +130,19 @@ The live guidelines fetched above win when the two disagree.
 - **Medium if**: The project targets iPad and no iPad run is recorded in the verification notes
   Targeting iPad means `TARGETED_DEVICE_FAMILY` includes `2` in `ios/Runner.xcodeproj/project.pbxproj` (Xcode's "Targeted Device Families" build setting, where 1 is iPhone and 2 is iPad, read in Xcode's own build setting description 2026-11-07), or, for an Expo app, `ios.supportsTablet` set to `true` (default `false`, Expo app config reference, read 2026-11-07).
   For a Flutter project, read the Xcode setting, because a Flutter-specific tablet setting was not verified.
+
+#### 5a. Release Build Reaches Production Services (Section 2.1)
+
+- Apple's Guideline 2.1 says to "Enable backend services so that they're live and accessible during review" (guidelines page, Last Updated October 16, 2026, read 2026-11-18).
+- Check the release configuration for an API base URL containing `localhost`, `127.0.0.1`, `staging` or `ngrok`, and for cleartext `http://` hosts.
+  Flutter apps keep release hosts in the `--dart-define` values, flavor files or `.env` that CI uses for the release build.
+  Swift apps keep them in `.xcconfig` files or the release scheme's environment and build settings.
+  Kotlin apps keep them in `buildTypes` in `build.gradle`.
+- **Critical if**: The release configuration points at a local or staging host (inference from Guideline 2.1)
+- If the app uses a CloudKit container, Apple's documentation says apps in the App Store access only the production environment and the development schema must be deployed to production before publishing (Apple, "Deploying an iCloud container's schema", read 2026-11-18).
+  One third-party checklist reports App Review rejections when the schema was never deployed (single report, not confirmed by Apple).
+- **High if**: The app uses CloudKit and the verification notes do not record the schema deploy
+- **Method**: Grep the release configuration for the strings above, and read the production schema state in the CloudKit Dashboard, which a scan cannot see, so record it as manual
 
 #### 6. App Icons and Launch Screen
 
@@ -424,14 +449,24 @@ Store screenshots must exist in the project repo. Expected location: `store_asse
 #### 18. Age Rating Alignment
 
 - If app has user-generated content, social features, or health data: may require higher age rating
-- **Medium if**: App has health/social features — flag for manual age rating review
+- **Medium if**: App has health features, or social or UGC features that do not meet the social media capabilities trigger below - flag for manual age rating review
 - **Method**: Check for health SDK, social features, UGC indicators
+- Apple's news "Introducing Time Allowances" (8 June 2026, read 2026-11-18) says the age rating questionnaire asks whether the app or game includes social media capabilities.
+  Apple defines them as the ability to "redistribute, amplify, or interact with user-generated content through a social feed or similar discovery method that visibly spreads content to many users".
+  Answering yes places the app in the Social Media Time Allowance category with a minimum age rating of 13+.
+  If the capabilities are disabled for users under 13, the app stays out of that category for them and must use the Declared Age Range API at a minimum.
+  Since September 2026 the question must be answered to submit new versions or updates.
+- **High if**: The app has a feed or similar discovery method that visibly spreads user content to many users, and the verification notes do not record the questionnaire answer
+  An app that meets this trigger is scored High here and not Medium.
+- Direct messages and chat rooms are not in Apple's wording, so treat them as inference and score them Medium for manual review.
+- **Method**: Grep for feed, follower and share-to-many code, and confirm the answer in App Store Connect, because the questionnaire answer is not in the repo and the check stays manual
 
 #### 19. Deprecated APIs
 
 - Check for usage of deprecated Flutter/platform APIs that stores may flag
 - **Medium if**: Deprecated API usage detected
 - **Method**: Run `flutter analyze` and check for deprecation warnings (cross-reference with Testing phase)
+- Native Apple: build with the current SDK and read the deprecation warnings, because Guideline 2.5.1 says to "phase out any deprecated features, frameworks or technologies that will no longer be supported in future versions of an OS" (App Review Guidelines, read 2026-12-02).
 
 #### 20. Fetched Guideline Cross-Reference
 

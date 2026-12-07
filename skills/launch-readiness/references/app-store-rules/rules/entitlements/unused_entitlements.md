@@ -26,6 +26,18 @@ Apps should only declare entitlements that are **actively used** by the app. App
 - Sign in with Apple → `com.apple.developer.applesignin`
 - iCloud → `com.apple.developer.icloud-*`
 
+### iOS entitlements Apple approves before App Store distribution
+
+- Family Controls (Screen Time APIs: Family Controls, Managed Settings, Device Activity) → `com.apple.developer.family-controls`.
+  Apple says that before submitting the app to the App Store you must request permission to use the entitlement (key page, read 2026-11-19).
+- Critical Alerts → `com.apple.developer.usernotifications.critical-alerts`.
+  The entitlement lets an app send notifications that play a sound "even when the app is locked, muted, or a person uses Do Not Disturb focus", and Apple points to a request form for it.
+- Tap to Pay on iPhone (ProximityReader).
+  Apple says to coordinate with "a participating payment service provider that is Level 3 certified" and then to "contact Apple and request the entitlement you need".
+- Check for the approval before the first App Store archive.
+  Grep the code for `import FamilyControls`, `import ManagedSettings`, `import DeviceActivity` and `import ProximityReader`, then confirm the approval is recorded in the verification notes.
+  A missing approval may surface at distribution time and not in a debug build (inference, Apple's pages do not say when it fails).
+
 ## How to Detect
 
 ### Find entitlements files
