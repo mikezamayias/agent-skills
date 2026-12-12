@@ -148,6 +148,8 @@ Each run:
    There the page has no authority for the query yet, so link to it from strong related pages and wait, and rewrite it only if it misses the intent (inference).
    One founder's example is a keyword with about 16,000 impressions at around position 50 (Starter Story episode transcript read 2026-11-14, a single report with no data shown), and one reply makes the same split at rank 40 and rank 3.
    The position cut-offs are ours and not Google's, so check them against the page's own Search Console rows.
+   For a guide offering an app, record the page title and the title the search engine actually displays for one fixed query, before editing and again after the search engine has revisited the page (inference).
+   If the sampled result never shows the new wording, mark exposure unconfirmed rather than calling the wording a failure.
    3b. New pages from impressions: for a query with impressions in Search Console and no page that targets it, add it to `seo/keyword-map.csv` with status `planned`.
    Write a page only when it can answer the query with something the top 3 results and the app's own listing do not already give.
    Cap new pages at a few per run, and review each as if it were hand-written.
@@ -221,6 +223,8 @@ Each run:
    One founder showed three such answers on one day, with two of the three rows marked Direct (single report, X, 2026-11-07, self-reported, trials and not paid).
    Record the free-text answer next to the traffic source and the first landing page, add one follow-up question ("which Claude app or page showed you our name"), and count the answers as a signal to sample, not as a rate.
    The follow-up question is our own suggestion (inference).
+   Do not subtract search clicks from total page views to estimate other traffic because a visit can include repeated views.
+   Use acquisition reports for traffic sources and search reports for search exposure (inference).
    To tie an App Store download to a page, put a campaign link on that page's store button.
    Apple's Campaign links help page (read 2026-11-14) says Analytics in App Store Connect generates a link whose campaign token is the name you type (up to 30 characters), and that the same provider token stays the same across all campaigns.
    Analytics counts a first-time download within 24 hours of using the link, gives credit to the most recent link when a user clicked several, and shows a campaign's metric only after at least 5 users in the date range.
@@ -228,6 +232,9 @@ Each run:
    One link per guide gives a count per guide only where each guide has enough downloads to pass the threshold of 5, so group guides by topic first (inference).
    A Smart App Banner on the site takes the same two tokens, and the page says to generate a campaign link first to get the provider token.
    Apple's page says Analytics ties sales and subscriptions to the campaign token too, so compare a campaign's sales with the app's own purchase data before trusting either (not tested).
+   Before measuring one guide, compare its rendered store link's campaign token with those on other pages using the same template (inference).
+   If they share a token, report only the group total or assign the test page a distinct campaign before collecting its baseline.
+   A unique campaign alone identifies neither the search query nor the effect of a title change.
 5. Competitors: diff each competitor's sitemap against the last snapshot and add a backlog item only where the app can make a better page.
    For a one-off teardown of a competitor or a site worth studying, use a ranking dataset, because Search Console shows only the site you own.
    Its traffic and ranking figures are estimates for one market, so record each with the tool, the market and the date, as with Ahrefs traffic in the rank evidence rules below.

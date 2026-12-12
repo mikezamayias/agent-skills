@@ -52,7 +52,8 @@ The playbook is adapted from @frederickjames (post and video, October 2026, who 
    Stay within App Review rules, so never imitate the competitor's page.
 
 One founder reports a $2 a day probe (LinkedIn post, 2026-12-03, single report, no spend, tap or install numbers): Advanced, Search Match off, exact match on 2 keywords, and the US, Canada and Australia in one campaign.
-That setup puts the US and two tier 2 countries in one campaign, against step 2, so its taps cannot be compared by country, and a shared budget can spend unevenly across them (inference).
+Unlike step 2, this probe combines territory groups, but the campaign's Charts dashboard can still break down taps by country, though rows under Apple's privacy threshold may show "Low volume" (Apple, ads.apple.com help 0025, read 2026-12-12, not checked in a live account).
+A shared budget may spend unevenly (inference), so use separate campaigns when each market needs its own budget or when the question is one market's value (Apple, ads.apple.com help 0056, read 2026-12-12).
 At a $1 average CPT, $2 a day buys about 2 taps a day (arithmetic, CPT assumed), so such a probe can show whether a keyword gets impressions and taps and cannot show conversion.
 Apple's campaign help page states no minimum daily budget and defines the daily budget as a monthly average, so a single day can spend more (read 2026-12-07), and whether $2 is accepted is unconfirmed.
 Use the budget in step 7 when the question is whether a keyword converts.
@@ -79,6 +80,9 @@ This first test uses the search results campaign type, and the checked pages do 
 - Keep a keyword while its cost per paying user stays below net proceeds per paying user within a payback window and spend cap set in advance, as in the keep-or-kill rule in the main skill.
 - Do not judge by CPT, tap-through rate or installs.
   CPT is a direction signal only.
+- Use cheap taps and high tap-to-install conversion only to shortlist markets for testing (inference).
+  Apply the same payback test by country using spend, payers and net proceeds from the same acquisition cohort and time window.
+  With zero payers, report spend and the zero count instead of dividing by zero.
 - Export the keyword report (taps, installs, average CPT, conversion rate, spend) and join it with paid conversions per keyword before scaling any keyword.
 - Third-party keyword popularity tools are directional, because only Apple has the search data.
 - Use a third-party popularity and difficulty score to choose which keywords to test, and the Apple Ads keyword report to decide, because the third-party score is not conversion data.

@@ -109,7 +109,7 @@ A `pre-push` git hook that runs the same format and analyze commands covers push
 ## Boundaries
 
 - Never squash or rebase commits that are already pushed to a shared branch without explicit authorization.
-- Never add co-author tags to commit messages.
+- Follow the applicable commit attribution rules and preserve existing co-author credit.
 - Formatting and analysis passing does not authorize pushing, merging, or releasing.
 
 ## Sources

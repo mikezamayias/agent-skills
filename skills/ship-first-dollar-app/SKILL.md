@@ -34,6 +34,8 @@ State missing evidence. Do not invent conversion, retention, pricing, or market 
   This is a screening step based on one case (inference), not a result.
 - Identify buyer, painful moment, current spend or costly workaround, and narrow differentiation.
 - Distinguish personal enthusiasm from willingness-to-pay evidence.
+- If the user already sells a service, identify the step that unrelated customers repeatedly pay them to perform.
+  Before building software for that step, test whether buyers would pay to do it themselves rather than pay for the finished result (inference, prompted by one reply that proposed a managed service instead).
 - Produce a build, research, or reject decision.
 - For an iOS idea, check search demand before building by listing the candidate's App Store keywords with a keyword tool (Astro is a paid third-party tool, and any install or MCP use goes through the code-gate rule) and noting popularity, difficulty and the age of the data.
   A low difficulty score alone is not demand evidence, because it can mean nobody searches for the thing.

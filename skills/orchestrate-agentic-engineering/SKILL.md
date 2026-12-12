@@ -366,6 +366,8 @@ Authority still needed:
   One tool maker reports a first build up to about 17 times faster, 85 s cold against 4.8 s warm, on one project of 1,510 Swift files, through a build folder kept at a fixed path (best case, one machine, Xcode 27.0, single source).
   The same maker's rerun under heavy load gave 186 s cold and 14 s warm.
 - Measure the cold cost on the project before adding any tool that keeps a build folder warm across worktrees, because a small project may not need it.
+- If parallel builds slow down, check whether sustained activity of the operating system's file search indexer coincides with writes to a generated folder it indexes, before blaming the compiler (diagnostic inference from developer reports, no controlled comparison).
+  A busy indexer alone does not identify a folder or establish a slowdown.
 - A Claude Code subagent with `isolation: worktree` starts from the remote default branch, not from the current branch, unless `worktree.baseRef` is set to `"head"` in settings.
   The default value, `"fresh"`, falls back to the local `HEAD` only when the repository has no remote or its default branch cannot be resolved.
   `baseRef` cannot name a branch, so a worktree on a specific branch needs `git worktree add`.

@@ -103,5 +103,7 @@ If yes: fix critical items first, then offer high-priority items.
 ## Notes
 
 - Do NOT refactor working code unless it's clearly duplicated or dead
+- Before an approved consolidation, record the same user action through each duplicate path and replay it through the replacement afterward (inference).
+  Compare both visible output and returned data, and report pre-existing bugs separately rather than fixing them during cleanup.
 - Do NOT add TODOs - the report itself is the record
 - Run this at the end of every development session
