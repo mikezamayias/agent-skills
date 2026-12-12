@@ -223,7 +223,7 @@ Each run:
    One founder showed three such answers on one day, with two of the three rows marked Direct (single report, X, 2026-11-07, self-reported, trials and not paid).
    Record the free-text answer next to the traffic source and the first landing page, add one follow-up question ("which Claude app or page showed you our name"), and count the answers as a signal to sample, not as a rate.
    The follow-up question is our own suggestion (inference).
-   Do not subtract search clicks from total page views to estimate other traffic because a visit can include repeated views.
+   Do not subtract search clicks from total page views to estimate other traffic, because Google Analytics counts repeated views and Search Console counts clicks differently (Google help, read 2026-12-12).
    Use acquisition reports for traffic sources and search reports for search exposure (inference).
    To tie an App Store download to a page, put a campaign link on that page's store button.
    Apple's Campaign links help page (read 2026-11-14) says Analytics in App Store Connect generates a link whose campaign token is the name you type (up to 30 characters), and that the same provider token stays the same across all campaigns.
@@ -380,6 +380,8 @@ Comparison pages ("X alternatives", "app vs X") must say where the competitor is
 - <https://duckduckgo.com/duckduckgo-help-pages/results/sources>
 - <https://support.google.com/analytics/answer/9756891>
 - <https://support.google.com/analytics/answer/10327750>
+- <https://support.google.com/analytics/answer/12926732> (repeated views, read 2026-12-12)
+- <https://developers.google.com/search/docs/monitor-debug/google-analytics-search-console> (Analytics and Search Console differences, read 2026-12-12)
 - <https://docs.cloud.google.com/generative-ai-app-builder/docs/parse-chunk-documents>
 - <https://about.ads.microsoft.com/content/dam/sites/msa-about/global/common/content-lib/pdf/from-discovery-to-influence-a-guide-to-aeo-and-geo.pdf>
 - <https://developers.openai.com/api/docs/bots>

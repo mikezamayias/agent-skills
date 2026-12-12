@@ -102,6 +102,7 @@ This first test uses the search results campaign type, and the checked pages do 
 - <https://ads.apple.com/app-store/help/billing/0032-apple-ads-promo-credit>
 - <https://ads.apple.com/promo-terms>
 - <https://ads.apple.com/app-store/help/campaigns/0056-structure-campaigns>
+- <https://ads.apple.com/app-store/help/reporting/0025-use-the-charts-dashboard>
 - <https://ads.apple.com/app-store/help/campaigns/0006-understand-search-match>
 - <https://ads.apple.com/app-store/help/bids-and-budget/0062-set-and-adjust-bids>
 - <https://ads.apple.com/app-store/help/apple-ads-basic/0001-compare-apple-ads-solutions>
