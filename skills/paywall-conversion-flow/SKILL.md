@@ -407,6 +407,9 @@ Its hard paywall group appears to include apps that lead with a free trial, sinc
 Median revenue per install at Day 14 is $2.32 for hard paywall apps against $0.27 for what that section calls "low-priced freemium" apps, and at Day 60 it is $3.09 against $0.38 for freemium.
 Revenue per install is the gap that matters most for a small app (inference), so judge both models on it.
 Read a freemium test no earlier than 6 weeks after its last cohort, a window inferred from the late-conversion share and not stated by the report.
+The report's target time frame is 2025, with older data for some metrics such as annual renewal rates, and its public page is a subset of the full report (read 2026-12-14).
+The full 330+ page PDF, which adds 11 by-category breakouts, is behind an email form that opts the reader into RevenueCat's Sub Club newsletter, and the public page carries some by-category charts of its own.
+The page says segments with too few apps are left out or merged into a larger segment, so check its methodology section before comparing an app with a median.
 Moving the paywall late costs conversions, so A/B test placement instead of assuming later is better.
 
 ## Sources
