@@ -81,6 +81,9 @@ Before ranking an obfuscated or R8-shrunk crash, deobfuscate it with the release
 When a cause looks like a recurring pattern, such as reflection on a class family, search the codebase and internal SDKs for sibling instances and ticket their owners, instead of patching one site.
 Give the agent tools to decompile the build, deobfuscate stack traces and fetch class or method context.
 Evidence: Grab Engineering blog (single author, self-reported, read on 2026-10-21).
+When the same cause class has more than one fix in the repository history, add one deterministic check for the class, such as a lint rule, a CI gate or a test, next to the patch.
+Run the check against the commit that introduced the bug and expect a failure, then against the fix and expect a pass, and do not accept a check that cannot fail on the old commit (one reply to a 2026-12-15 post, a method and not a measurement).
+A check catches only the shapes it encodes, so name the shapes of the class it misses instead of saying the bug cannot ship again.
 
 Escalate instead of patching when evidence conflicts, symbols are missing, reproduction is speculative, ownership is external, or fix requires architectural judgment.
 

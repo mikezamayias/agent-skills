@@ -216,6 +216,11 @@ Before an agent runs without a human watching, record:
   Do not raise the number of parallel agents or remove the human review until a single agent's output has passed an executable check you trust, such as a verification skill that drives the real app.
   One engineer describes the order as verification first, then local runs you can watch, then cloud runs from bug reports, then auto-merge with review after landing, and warns that jumping to many agents wastes tokens (single report, a 2026-10 talk).
   They work at an AI lab with unlimited tokens, so their volume figures (about 1,000 PRs a month) do not transfer to a paid plan.
+  The same engineer's 2026-11 talk puts a step before that order (their own claims, from an audio transcript of the talk made 2026-12-16).
+  Turn a correction into a deterministic check first, strengthen verification next, and automate last, because in their words "if your inner coding loop produces slop, then automating that loop just produces more slop".
+  They say review shrank to reading verification artifacts such as videos, screenshots and diagrams.
+  Before raising autonomy, list the repository's checks with a status each: done, pending or missing.
+  One developer's list for an agent-written repository still marked complexity, function length, nesting depth, duplicate code, a dependency vulnerability audit and mutation testing as missing (single report, from slides read 2026-12-16), so use it as a prompt for what to look for and not as a standard.
 
 The list is standard least-privilege practice, except the trust gate, the dream-loop stall thresholds, the failure-signature stop and the keep-every-round and criteria-wording notes in the loop-exit item, which are single reports.
 Only the two mechanism notes above come from Anthropic's CLI reference and sub-agents pages, read 2026-10-23.
@@ -254,6 +259,20 @@ Only the two mechanism notes above come from Anthropic's CLI reference and sub-a
   Start with auto-merge off, always send high-risk work, protected paths (migrations, billing, auth, CI) and changes to the files that state product intent to the user, and send a fixed share of the rest.
   The share is a starting choice with no evidence behind it, so record your own rate and the date you will revisit it (single report).
   Do not enable auto-merge in a repository whose checks you have not read, because the gate is only as good as those checks.
+- Before a step may merge with no human, grade each pull request with a separate agent in its own context that did not write the change and cannot merge.
+  Warp's merge-risk skill grades alignment, impact, verification, rollback cost and error detection, and Warp says its experimental gate merges alone only a "low" grade that also avoids security-sensitive surfaces, passes UI verification checks and has a small scope such as a flag flip (single vendor report, a 2026-12-15 post, the eligibility rules are not published).
+  Treat the grade as a way to route work to a person and never as proof that a change is safe, and keep the protected-path escalations of the rule on merging with no human beside it, because no score may override them.
+  The skill scores each criterion 1 (good), 2 (look) or 3 (warning), weights impact and verification 2x, rollback cost 1.5x and error detection and alignment 1x, and calls the weighted mean low below 1.5 and high from 2.25 (skill text, read 2026-12-16).
+  By that formula a change whose only warning is verification, with every other criterion good, scores 1.53 and grades medium, and warnings on both impact and verification with the rest good score 2.07, still medium (a computation on the published formula).
+  The weights and cutoffs are one vendor's choice with no outcome data published in the cited sources, so record your own values and the date you will revisit them.
+- Run the grader observe-only before any merge depends on it, and have it post on each pull request its grade, its reason, one line per criterion and how to revert, while a person still merges.
+  Warp's demo shows such a comment reading "Observe-only: ineligible" and "Risk: medium" on a pull request that a person then merged (video frames, read 2026-12-16).
+  Compare each label with what the person did and with later reverts before you let the grade merge anything (inference).
+- Measure a stage that merges with no human by what happens after merge, and compare it with work a person merged.
+  Warp says it compares the revert rate of auto-merged and manually merged pull requests to tune its gate, gives no figures and does not yet track follow-up fixes (single vendor report, a 2026-12-15 post).
+  A revert misses a bad merge that a later pull request fixed, so also count fix commits that touch the same files within a window you set (the missed fix is a reply's point and a single report, and the same-file count is an inference).
+  A low grade often means a cheap revert, so a rate can rise because reverting is easy and not because merges got worse, and only changes of the same grade compare fairly (inference).
+  Record how many merged pull requests stand behind each rate, because no source says how many are enough.
 - Merge only the commit the checks and reviewers saw, and re-run the checks when the base branch moved.
   `gh pr merge --match-head-commit <sha>` refuses the merge when the pull request head differs from that sha (gh 2.105.0 help text, read 2026-12-06, not run against a pull request).
   Another job can still merge between the last base check and your merge, so two green jobs can land on a red base (one pipeline's documented known gap).
@@ -292,6 +311,7 @@ Only the two mechanism notes above come from Anthropic's CLI reference and sub-a
   It rules a finding true only with a file and line for the source, the sink and the absence of a mitigation it read.
   Count votes in code, not in prose, and let a vote lower a severity but never raise it.
   Count a self-judged change as verified only after an independent check such as a held-out task, a human review or a test the agent did not write.
+  When an agent edits a prompt, skill or harness against a score, let it read only the train split's transcripts, keep expected answers out of its reach, and take the held-out score change as the result (Anthropic's hillclimb guide, read 2026-12-16, vendor guidance).
   Prefer a check the agent can run itself and get feedback from at once, such as a test, a benchmark or a reproduction, over asking a model whether the result is good.
   Anthropic's Felix Rieseberg says in October 2026 not to ask the model to judge itself and to insist on outside validation (article read 2026-10-26, opinion).
   Evidence: the verifier rules are restated from Claude Security's plugin files (commit e68e375) and Cloudflare's security-audit skill README (MIT).
@@ -353,7 +373,14 @@ Assumptions:
 Risks:
 Dependencies unblocked:
 Authority still needed:
+Next:
+Decided and rejected:
 ```
+
+Fill `Next:` with the first action for whoever resumes, and `Decided and rejected:` with what was settled and each approach that failed, with the reason, so the next session does not repeat it.
+Pause the work safely before writing the note.
+A helper never commits, so its note lists the changed paths and the `git status --short` output instead.
+The source is one stream clip that asks for "a note somewhere on where we left off", and one replier adds "what was already decided and what didn't work too" (single reports, read 2026-12-16).
 
 ## Running Many Helpers at Once
 
@@ -385,6 +412,12 @@ Authority still needed:
 - Verify each helper's key claims before relaying them, especially figures from research: estimates, prices, latencies, and terms clauses.
 - Every product choice or assumption a helper made goes to the user.
   None stands by default.
+- Tell each helper that when its brief leaves a question open, it researches the options, picks a default for each, builds on the defaults and lists every one under "choices no ruling settled".
+  A default never covers authority, money, data deletion, publishing, anything hard to undo, or a choice that a loaded skill says to ask about, and those still stop the helper.
+  The source is one stream clip in which the speaker asks the agent to "make some defaults" instead of asking questions "that I don't know the answers for" (one demonstration, no measurement, read 2026-12-16).
+- Scope each correction to the one thing that must change and name what must stay the same, for example "adjust the thickness and leave the rest of the model alone".
+  After a second failed correction on the same item, replace the helper with a fresh one, and give it the scoped correction, the artifact path and the rejected approaches, not the argument so far.
+  The source is one stream clip that shows this exchange with no result (single report, read 2026-12-16), and the claim that a fresh helper does better is an inference.
 - A resumed helper first checks what already exists, so it does not duplicate frames, files, or rows.
 - Expect helpers to die from usage limits or stall watchdogs.
   Keep each brief small enough to resume, resume through the platform's message mechanism with the original context, and re-verify the state it left.
@@ -444,6 +477,8 @@ Authority still needed:
   Judge a deviation the helper reported in its notes on whether it serves the brief's intent and stays in scope, and treat an unreported deviation as a failed review.
   Read what each new test asserts, because a test that asserts nothing still passes the gate.
   These review steps come from the shadcn/improve skill's `closing-the-loop.md` (commit cac56e1e, MIT, read 2026-11-15).
+- For a bug fix, require the helper's report to show the new test failing before the fix and passing after it, and keep the test in the repository.
+  One developer's agent rule in a private repository asks for exactly this, and they mark it as an instruction and not an enforced check, so the reviewer looks for both runs in the report (single report, from a slide read 2026-12-16).
 - Route the review to a reviewer that did not write the change, with the raw diff and the task contract.
   Put every finding that holds through a fix round with its own review.
   The orchestrator does not wave findings through.
@@ -565,5 +600,7 @@ The benchmark files were unchanged at commit dec6122 (2026-10-15).
 Verification and stop rules: Harness2 <https://github.com/google-research/harness2> (commit 1cfe254), Anthropic's "Prompting Claude Opus 5.5" guide, and the security tools named in the bug bash section.
 
 Evaluator and loop rules: Anthropic Labs, "Harness design for long-running application development", Mar 24, 2026, <https://www.anthropic.com/engineering/harness-design-long-running-apps> (read 2026-11-10, vendor report).
+
+Trust gate order: "All Code Is Slop (Except Mine)", AI Engineer, <https://youtu.be/O_zcc6Xl12g>, uploaded 2026-11-14 (audio transcribed 2026-12-16, speaker's own claims).
 
 Read [references/video-notes.md](references/video-notes.md) when provenance, observed examples, or tool-agnostic adaptation choices matter. Keep normal execution on this file's workflow.

@@ -114,7 +114,7 @@ Skills that adapt someone else's work credit it in the skill.
 | [answer-sheet](skills/answer-sheet/SKILL.md)                                       | Puts open questions on one self-contained HTML page and saves the answers to a dated Markdown file.        |
 | [decision-sweep](skills/decision-sweep/SKILL.md)                                   | Logs each ruling once and updates every dependent document, then runs checks.                              |
 | [engineering-diary](skills/engineering-diary/SKILL.md)                             | Keeps a daily engineering diary so a solo developer does not lose context between sessions.                |
-| [figma-review-loop](skills/figma-review-loop/SKILL.md)                             | Runs a Figma review round: reads comments, records rulings, redesigns frames, and sweeps instances.        |
+| [figma-review-loop](skills/figma-review-loop/SKILL.md)                             | Checks Figma feedback and visual differences against decisions, device behavior, and affected instances.   |
 | [moscow-prioritization](skills/moscow-prioritization/SKILL.md)                     | Cuts a noisy backlog with Must, Should, Could, and Won't.                                                  |
 | [orchestrate-agentic-engineering](skills/orchestrate-agentic-engineering/SKILL.md) | Coordinates one human, one orchestrator, and bounded specialist agents from brief to end-to-end proof.     |
 | [parallel-agent-inbox](skills/parallel-agent-inbox/SKILL.md)                       | Runs many coding-agent threads as an inbox and only pulls the human in when work is done or blocked.       |

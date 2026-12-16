@@ -47,6 +47,10 @@ Most indies lose conversion by following the wrong order.
    Keep one change per test window, because the same app was also running a higher price test for about two weeks and the author's later rows cannot separate the two.
    Ask for price and revenue per onboarding as well, because trial start rate and paid rate can move in different directions.
    Do not quote the example as a benchmark.
+   Another report removed the trial from the monthly plan only (RevenueCat blog by David Barnard, 2026-05-27, read 2026-12-16 through a page summary).
+   Natal, a fitness app at $25 a month, reports monthly subscriptions up 2,000%, quarterly up 46% and annual up 21% after the change.
+   The page gives no control or sample size and does not say it was a split test, so read it as one app's before-and-after.
+   The founder credits trust built before the paywall, including answering every message within 24 hours (their own explanation, untested).
    Apple allows one introductory offer per person per subscription group.
    When a ladder mixes a free trial, a paid introductory offer and a no-trial plan, record which products share a group.
    Check eligibility before showing the offer (StoreKit 2 `isEligibleForIntroOffer`) and show no trial CTA to an ineligible user, since that repeats a misleading claim under Guideline 3.1.2.

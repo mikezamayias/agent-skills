@@ -53,6 +53,10 @@ Treat 4x as an upper estimate and measure with `simslim measure <udid>`.
 Do not compare it with a sum of `ps` RSS, because RSS counts shared mappings once per process.
 `simslim off <udid>` restores a simulator to stock by re-enabling every daemon and rebooting it, and a full reconfigure takes a minute or two.
 Check a slimmed simulator with `simslim status <udid>` and its memory with `simslim measure <udid>`, both on a booted simulator.
+If a simulator runtime has no dyld shared cache on the host, a slim simulator uses about 10 times more memory (README, issue 46, read 2026-12-16).
+simslim then prints a warning with the fix, `xcrun simctl runtime dyld_shared_cache update <runtime>`, and simslim does not run it.
+`measure` also warns when the cache exists but is not shared (v0.16.0 release notes).
+Read that warning first when a slim simulator measures far above the figures above.
 `simslim profiles` lists the daemon categories a slim boot disables and the tradeoff of each.
 Do not disable daemons by hand with `xcrun simctl`, because simslim's allowlist skips the daemons that wedge a simulator, such as `nanoregistryd` and `sleepd`, even with `--keep` or `--except`.
 
@@ -76,12 +80,34 @@ Cannot mix `--profile` with `--except` / `--keep`.
 Keep features you actually test: `--except search` or `--keep com.apple.apsd` (push), `storekitd` (StoreKit), `swcd` (universal links). StoreKit / push / Spotlight tests fail if you slim those categories.
 The category names are `search` (Spotlight), `store` (push via `apsd` and StoreKit via `storekitd`) and `web` (universal links via `swcd`).
 Contacts, Photos and Calendar pickers may misbehave when their categories are slimmed.
+Other features fail when their services are slimmed (README "What you lose", read 2026-12-16).
+The Files app Recents list and the document picker show "Content Unavailable" without `searchd` in the `search` category.
+Declarative device management, and MDM or configuration-profile workflows that use it, need the `mdm` category.
+App Clips need `clipserviced`, and accessibility asset downloads such as VoiceOver voices need `axassetsd`, both in the `other` category.
+`simslim doctor --requires` has a check for the Files case, and `simslim doctor --list` gives its name.
 
 `simslim enable <udid> icloud,photos` turns categories or single daemons back on in a running simulator without a reboot, and `simslim disable <udid> icloud` turns them off again.
 Add `--save dev.json` to write the change into the profile file, so that `on`, `watch` and `verify` agree with it.
 `enable` reports a daemon that launchd only loads at the next boot (`notStarted` in `--json`), and `disable` keeps a daemon running that another enabled category still needs (`stillEnabled`).
-`enable` and `disable` shipped in v0.13.0 (2026-10-26), and the Homebrew formula builds v0.15.0 (read 2026-11-21), so `brew upgrade simslim` gets them.
+`enable` and `disable` shipped in v0.13.0 (2026-10-26), and the Homebrew formula on main builds v0.17.0 (read 2026-12-16), so an upgrade that passes the remote code gate gets them and `auto`.
 Confirm with `simslim --help`.
+
+## Services on demand
+
+`simslim auto <udid>` slims an iOS 18.5 or newer simulator and reboots it, and a slimmed service then starts when an installed app first asks for it.
+The service stops again after 30 seconds without use, and `--idle 2m` changes that time.
+Use it when a suite touches features that an `--except` list would have to guess, such as push, StoreKit, Calendar or Contacts.
+The author dropped an earlier design that read an app's entitlements and linked frameworks, because SDKs reach other services indirectly at runtime (one reply by the author, 2026-12-16).
+With one test app that calls 55 system services, the README measured iOS 27.3 at 2,646 MB stock, 688 MB with `on` and 491 MB with `auto`, and 640 MB 90 seconds after the app quit (read 2026-12-16).
+These are the author's figures for one app, so measure the app under test with `simslim measure <udid>`.
+The first call to a service that is not running can take 10 to 25 seconds for heavy ones such as Calendar, Health and Wallet, so a UI test with a short timeout may fail on first use (the timeout effect is an inference).
+Built-in apps and system processes cannot start a slimmed service and are refused as if it were off.
+Built-in apps and XPC services that an app opened stay up after the app quits.
+`enable` and `disable` refuse an `auto` simulator, `watch` leaves it alone, and a clone of it comes out plainly slim.
+`simslim auto off <udid>` returns it to plain slim, and `simslim status <udid>` reports "services start on demand".
+The first `auto` compiles a small library with Xcode's iOS simulator SDK and caches it, so the code-gate review of the installed version must cover that library's source (inference).
+If the library does not load, `auto` puts the simulator back to plain slim and says so, so check `status` before a run.
+`auto` shipped in v0.17.0 (2026-12-16) and its author calls it experimental, so keep `on` with a committed profile as the CI default until it has a track record.
 
 ## CI preflight
 
@@ -115,6 +141,9 @@ It polls the default and `testing` device sets, plus any set passed with `--set`
 A failed slim is retried on the next scan, and a simulator that boots again is slimmed again.
 Use `simslim clone <udid> <name>` instead of `simctl clone` when a copy must stay slim.
 `simslim repair-clone <source-udid> <clone-udid>` repairs clones made by older simslim builds and needs the exact source UDID.
+`simslim watch --json` prints one JSON object per line with an `event` of `slimming`, `slimmed`, `failed`, `stopped` or `slimmed_before_boot`.
+A script that turns a service on with `simslim enable` must wait for that device's `slimmed` or `failed` event first, or `watch` may switch the service off again.
+A script that creates and boots a simulator should run `simslim on <udid> --preserve-boot-state` between `simctl create` and the boot, so it does not race `watch`.
 
 ## Disk and lifecycle
 
@@ -128,4 +157,4 @@ These commands come from MobAI's simslim skill (October 2026), so run `simslim -
 ## Sources
 
 - <https://github.com/MobAI-App/simslim> (README and commit titles read 2026-10-17, README at main and commit titles read 2026-10-25)
-- <https://github.com/MobAI-App/simslim/releases> (v0.13.0 to v0.15.0 and the Homebrew formula, read 2026-11-21)
+- <https://github.com/MobAI-App/simslim/releases> (v0.13.0 to v0.15.0 and the Homebrew formula read 2026-11-21, v0.16.0, v0.17.0 and the formula read 2026-12-16)

@@ -495,6 +495,12 @@ Treat it as a hypothesis.
   Treat the range as one operator's claim, and use it only as a sanity check for your own CPM.
 - TechCrunch (2026-10-15, secondary report quoting the company, no contract seen) describes Cal AI deals as a payout for a stated scale of reach, with the creator posting until the reach threshold is met.
   Write the reach threshold and the end condition into the deal, and measure attributed installs against it.
+- A Cal AI co-founder ranks creators by size in their newsletter (2026-06-23) and an X thread (2026-12-12), self-reported with no figures.
+  Mid-tier creators worked best for them, and nano creators might break even or lose money because closing a deal takes the same work at 7,000 followers as at 300,000.
+  This differs from the 8,000-follower example above, so compare attributed installs per deal and not follower tiers.
+  They screen each creator on average views as the floor rather than the best post (their words: "I care about the floor, not the ceiling"), the comment section and the personality, and say they looked at over 10,000 creators to sign 300 (newsletter, 2026-05-27).
+- The same co-founder says Cal AI paid every creator 100% upfront, before the video was shot, instead of paying 30 days later (net-30), which brought cheaper rates and faster closes and, in their words, "almost broke us" (newsletter, 2026-06-02, no deal count or loss figure).
+  The newsletter does not say how upfront payment fits the reach-based deals above.
 - Founder-run outreach is cheaper to delegate once the script works.
   One reported hire is a virtual assistant at about 800 dollars a month following a written SOP.
 - Do not buy followers, views or likes to make a brand page look established.

@@ -79,6 +79,10 @@ Keep the width only there so CI and editors agree.
   They call a human enforcing an invariant in PR review a code smell, and ask whether the check can be a lint rule, a CI failure or a design that removes the problem.
   Their concrete examples are an import check that fails when one layer's directory imports another's and a ban on code comments, because agents write comments about past instructions.
   This skill does not adopt the comment ban, because every suppression here needs a reason comment.
+  The same engineer's 2026-11 talk gives the reasons (their own claims, from an audio transcript of the talk made 2026-12-16).
+  Agents write comments that defend skipping the right fix, and a comment cannot be enforced.
+  Their example is imperative timers that agents added as quick fixes, with comments defending them, until the timers spread and slowed the app.
+  They add that agents copy the nearest existing pattern, so a workaround left in the code becomes the template for the next change (their claim), which is a reason to remove it or block it with a check rather than explain it in a comment (inference).
   For a layered Flutter app, a CI check that fails on a forbidden package import is the same idea, and `ffca-audit` owns the layer rules (inference, not checked against that skill's text).
   Its `validate_layers.dart` script reads only pubspec dependencies between workspace packages (read 2026-10-29).
 - In a single-package app with `lib/features/<feature>/presentation` and `data` folders, a pubspec-based layer check has nothing to read.
@@ -129,3 +133,4 @@ Keep the width only there so CI and editors agree.
 - <https://github.com/flutter/flutter/blob/master/analysis_options_common.yaml>
 - <https://github.com/VeryGoodOpenSource/very_good_analysis>
 - <https://github.com/VeryGoodOpenSource/very_good_templates/blob/main/very_good_core/__brick__/analysis_options.yaml>
+- <https://youtu.be/O_zcc6Xl12g> ("All Code Is Slop (Except Mine)", AI Engineer, uploaded 2026-11-14)
